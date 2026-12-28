@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi CBT JFT-Basic A2.2 — 50 Soal Autentik (Tanpa Choukai)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .jp-text {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      line-height: 2.15;
+    }
+    ruby { ruby-align: center; }
+    rt {
+      font-size: 0.62em;
+      color: #475569;
+      font-weight: 500;
+      user-select: none;
+    }
+    .target-word {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+      text-decoration-color: #1d4ed8;
+      color: #1e3a8a;
+      padding: 0 3px;
+    }
+    /* Realia Document Styles */
+    .realia-sticky {
+      background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+      box-shadow: 3px 5px 14px rgba(15, 23, 42, 0.12);
+      position: relative;
+    }
+    .realia-sticky::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      border-radius: 2px;
+    }
+    .realia-coupon {
+      border: 2.5px dashed #dc2626;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Print A4 Certificate Styles */
+    #print-certificate { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #ffffff !important; margin: 0; padding: 0; }
+      #app-root, #modal-overlay, #toast-container { display: none !important; }
+      #print-certificate {
+        display: block !important;
+        width: 100%;
+        color: #0f172a;
+        font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      }
+      .cert-border {
+        border: 4px double #1e3a8a;
+        padding: 28px 32px;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Main Application Wrapper -->
+  <div id="app-root" class="min-h-screen flex flex-col">
+
+    <!-- ==================== VIEW 1: START / LOGIN SCREEN ==================== -->
+    <section id="view-start" class="flex-1 flex flex-col justify-between p-4 sm:p-6 lg:p-8">
+      <div class="max-w-5xl w-full mx-auto flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-[#0f294a] text-white flex items-center justify-center font-extrabold text-lg shadow-md border border-blue-800">JFT</div>
+          <div>
+            <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Simulasi CBT JFT-Basic A2.2</h1>
+            <p class="text-xs text-slate-500">Japan Foundation Test for Basic Japanese • Tanpa Choukai</p>
+          </div>
+        </div>
+        <button id="btn-open-admin" type="button" class="text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#0f294a] bg-white border border-slate-200 hover:border-blue-400 px-3.5 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5">
+          <span>⚙</span><span>Mode Admin</span>
+        </button>
+      </div>
+
+      <div class="max-w-5xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start my-auto">
+        <!-- Left: Exam Info & Rules -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0f294a] text-xs font-bold mb-4 border border-blue-200">
+            <span>📘 Standar Resmi JFT-Basic • CEFR A2.2</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Ujian Simulasi JFT-Basic A2.2</h2>
+          <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
+            Simulasi berbasis komputer (CBT) bergaya Japan Foundation untuk mengukur kemampuan bahasa Jepang sehari-hari & dunia kerja. Dilengkapi <strong>5 soal kosakata bergambar HD (No. 1–5)</strong> dan <strong>15 dokumen realia Jepang</strong> yang bervariasi pada bagian Dokkai.
+          </p>
+
+          <!-- Key Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-slate-500 font-medium">Jumlah Soal</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">50 Soal</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-slate-500 font-medium">Durasi</div>
+              <div class="text-xl font-extrabold text-[#0f294a] mt-0.5">60 Menit</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-slate-500 font-medium">Skor Maksimal</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">250 Poin</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-emerald-700 font-medium">Batas Lulus</div>
+              <div class="text-xl font-extrabold text-emerald-700 mt-0.5">≥ 200</div>
+            </div>
+          </div>
+
+          <!-- Section Breakdown -->
+          <div class="space-y-2.5 mb-6">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Struktur Ujian (Tanpa Choukai)</h3>
+            <div class="flex items-center justify-between text-sm bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+              <span class="font-semibold text-slate-800">1. 文字と語彙 (Moji to Goi) <span class="text-xs text-blue-700 font-normal">• No. 1–5 Bergambar</span></span>
+              <span class="text-slate-600 font-semibold">20 Soal</span>
+            </div>
+            <div class="flex items-center justify-between text-sm bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+              <span class="font-semibold text-slate-800">2. 会話と表現 (Kaiwa to Hyougen)</span>
+              <span class="text-slate-600 font-semibold">15 Soal</span>
+            </div>
+            <div class="flex items-center justify-between text-sm bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+              <span class="font-semibold text-slate-800">3. 読解 (Dokkai) <span class="text-xs text-teal-700 font-normal">• Realia Jepang Bervariasi</span></span>
+              <span class="text-slate-600 font-semibold">15 Soal</span>
+            </div>
+          </div>
+
+          <!-- Anti-Cheat Rules -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900 space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5">⚠ Aturan Ujian & Sistem Anti-Cheat (3-Strike)</div>
+            <ul class="list-disc pl-5 space-y-1 text-amber-800">
+              <li>Waktu 60 menit berjalan otomatis dan jawaban tersimpan otomatis (tahan <em>refresh</em>).</li>
+              <li>Dilarang berpindah tab atau keluar dari jendela browser selama ujian berlangsung.</li>
+              <li>Pelanggaran ke-3 akan <strong>otomatis mengumpulkan ujian</strong> Anda.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Student Form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Identitas Peserta</h3>
+          <p class="text-sm text-slate-500 mb-6">Lengkapi data berikut sebelum memulai ujian.</p>
+
+          <!-- Resume Banner -->
+          <div id="resume-banner" class="hidden mb-5 p-4 rounded-xl bg-blue-50 border border-blue-200">
+            <p class="text-sm font-bold text-blue-900 mb-1">Sesi ujian sebelumnya ditemukan!</p>
+            <p id="resume-info" class="text-xs text-blue-700 mb-3"></p>
+            <div class="flex gap-2">
+              <button id="btn-resume-exam" type="button" class="flex-1 bg-[#0f294a] hover:bg-blue-900 text-white text-xs font-bold py-2.5 px-3 rounded-lg transition">
+                Lanjutkan Ujian
+              </button>
+              <button id="btn-discard-session" type="button" class="bg-white hover:bg-red-50 text-red-600 border border-red-200 text-xs font-semibold py-2.5 px-3 rounded-lg transition">
+                Mulai Baru
+              </button>
+            </div>
+          </div>
+
+          <form id="student-form" class="space-y-4">
+            <div>
+              <label for="input-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Nama Lengkap <span class="text-red-500">*</span>
+              </label>
+              <input id="input-name" type="text" required placeholder="Contoh: Budi Santoso"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+            </div>
+
+            <div>
+              <label for="input-class" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Kelas / LPK <span class="text-slate-400 font-normal">(Opsional)</span>
+              </label>
+              <input id="input-class" type="text" placeholder="Contoh: LPK Sakura Angkatan 12"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+            </div>
+
+            <div>
+              <label for="input-id" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Nomor Peserta <span class="text-slate-400 font-normal">(Opsional)</span>
+              </label>
+              <input id="input-id" type="text" placeholder="Contoh: JFT-2026-001"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-blue-100 outline-none text-sm transition" />
+            </div>
+
+            <button type="submit" class="w-full mt-2 bg-[#0f294a] hover:bg-blue-900 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-sm sm:text-base">
+              Mulai Ujian Sekarang →
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="max-w-5xl w-full mx-auto text-center text-xs text-slate-400 mt-8">
+        Simulasi CBT JFT-Basic A2.2 • 50 Soal Autentik • Tanpa Choukai • Autosave Aktif
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: EXAM INTERFACE ==================== -->
+    <section id="view-exam" class="hidden flex-1 flex flex-col">
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-30 bg-[#0f294a] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">JFT</div>
+            <div class="min-w-0">
+              <div id="exam-student-name" class="font-bold text-white text-sm truncate">Peserta</div>
+              <div id="exam-student-meta" class="text-xs text-blue-200 truncate">JFT-Basic A2.2</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Violations Badge -->
+            <div id="strike-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-950/80 text-blue-100 text-xs font-semibold border border-blue-800">
+              <span>🛡 Pelanggaran:</span>
+              <span id="strike-count-text">0/3</span>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div id="timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-950 border border-blue-500/60 text-white font-mono font-extrabold text-base sm:text-xl tracking-wider">
+              <span>⏱</span>
+              <span id="timer-display">60:00</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="btn-finish-top" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl shadow-sm transition">
+              Selesai
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-[#163660] border-t border-blue-900">
+          <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-1.5 py-2">
+            <button type="button" data-section-tab="1" class="section-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              1. 文字と語彙 (1–20)
+            </button>
+            <button type="button" data-section-tab="2" class="section-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              2. 会話と表現 (21–35)
+            </button>
+            <button type="button" data-section-tab="3" class="section-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+              3. 読解 (36–50)
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Exam Main Grid -->
+      <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-[#0f294a] text-white font-bold text-sm">Soal 1</span>
+              <span id="q-section-label" class="text-xs sm:text-sm font-semibold text-slate-500">文字と語彙</span>
+            </div>
+            <span id="q-flag-indicator" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200">★ 迷っている (Ragu-ragu)</span>
+          </div>
+
+          <!-- Instruction -->
+          <div id="q-instruction" class="text-xs sm:text-sm text-slate-600 font-semibold mb-4"></div>
+
+          <!-- Illustration Card (for Q1–Q5) -->
+          <div id="q-image-container" class="hidden mb-6"></div>
+
+          <!-- Realia Document Card (for Dokkai Q36–Q50) -->
+          <div id="q-passage-container" class="hidden mb-6"></div>
+
+          <!-- Question Text -->
+          <div id="q-text" class="jp-text text-lg sm:text-xl font-medium text-slate-900 mb-6 bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200/80"></div>
+
+          <!-- Options 1-4 -->
+          <div id="q-options" class="space-y-3 mb-8"></div>
+
+          <!-- Bottom Controls -->
+          <div class="mt-auto pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+              ← Sebelumnya
+            </button>
+
+            <button id="btn-flag" type="button" class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-sm transition">
+              ☆ Ragu-ragu
+            </button>
+
+            <button id="btn-next" type="button" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-blue-900 text-white font-semibold text-sm shadow-sm transition">
+              Berikutnya →
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:sticky lg:top-32">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slate-900 text-sm">Navigasi Soal (1–50)</h3>
+            <span id="nav-progress-text" class="text-xs font-bold text-[#0f294a] bg-blue-50 px-2.5 py-1 rounded-full">0 / 50 Dijawab</span>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0f294a] inline-block"></span> Aktif</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Dijawab</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum</div>
+          </div>
+
+          <!-- 50 Number Grid -->
+          <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
+
+          <button id="btn-finish-side" type="button" class="w-full mt-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition">
+            Selesai & Kumpulkan Ujian
+          </button>
+        </aside>
+      </main>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & REVIEW ==================== -->
+    <section id="view-result" class="hidden flex-1 p-4 sm:p-6 lg:p-8">
+      <div class="max-w-5xl mx-auto space-y-6">
+        <!-- Result Summary Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div id="res-banner" class="p-6 sm:p-8 text-white bg-gradient-to-r from-[#0f294a] to-blue-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-wider font-semibold opacity-85 mb-1">Hasil Simulasi JFT-Basic A2.2</div>
+              <h2 id="res-name" class="text-2xl sm:text-3xl font-extrabold">Nama Peserta</h2>
+              <p id="res-meta" class="text-sm opacity-90 mt-1"></p>
+            </div>
+            <div class="text-left sm:text-right">
+              <div id="res-status-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide bg-white text-emerald-700 shadow-sm mb-2">LULUS</div>
+              <div class="text-4xl sm:text-5xl font-black leading-none"><span id="res-total-score">0</span><span class="text-lg font-medium opacity-80"> / 250</span></div>
+              <div id="res-correct-summary" class="text-xs opacity-90 mt-1">0 dari 50 soal benar</div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <!-- Section Progress Bars -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <div class="flex justify-between text-sm font-bold text-slate-800 mb-1">
+                  <span>1. 文字と語彙</span>
+                  <span id="res-s1-score">0 / 100</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                  <div id="res-s1-bar" class="bg-blue-700 h-2.5 rounded-full transition-all duration-500" style="width:0%"></div>
+                </div>
+                <div id="res-s1-detail" class="text-xs text-slate-500 mt-1.5">0/20 benar (0%)</div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <div class="flex justify-between text-sm font-bold text-slate-800 mb-1">
+                  <span>2. 会話と表現</span>
+                  <span id="res-s2-score">0 / 75</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                  <div id="res-s2-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500" style="width:0%"></div>
+                </div>
+                <div id="res-s2-detail" class="text-xs text-slate-500 mt-1.5">0/15 benar (0%)</div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <div class="flex justify-between text-sm font-bold text-slate-800 mb-1">
+                  <span>3. 読解</span>
+                  <span id="res-s3-score">0 / 75</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                  <div id="res-s3-bar" class="bg-teal-600 h-2.5 rounded-full transition-all duration-500" style="width:0%"></div>
+                </div>
+                <div id="res-s3-detail" class="text-xs text-slate-500 mt-1.5">0/15 benar (0%)</div>
+              </div>
+            </div>
+
+            <!-- Extra Stats & Sync Status -->
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-600 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200 mb-6">
+              <div>⏱ Lama Pengerjaan: <strong id="res-duration" class="text-slate-900">0 menit</strong></div>
+              <div>🛡 Pelanggaran Anti-Cheat: <strong id="res-strikes" class="text-slate-900">0</strong></div>
+              <div id="res-sync-status" class="text-slate-500">Status Server: Lokal</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3">
+              <button id="btn-print-cert" type="button" class="bg-[#0f294a] hover:bg-blue-900 text-white font-bold px-5 py-3 rounded-xl text-sm shadow-sm transition">
+                🖨 Cetak Sertifikat (A4)
+              </button>
+              <button id="btn-download-csv" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-xl text-sm shadow-sm transition">
+                📥 Unduh Hasil (CSV)
+              </button>
+              <button id="btn-restart-home" type="button" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-5 py-3 rounded-xl text-sm transition ml-auto">
+                ↻ Ujian Baru
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Review Section -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">Pembahasan Lengkap (50 Soal)</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Pelajari jawaban benar dan penjelasan dalam Bahasa Indonesia.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="review-filters">
+              <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0f294a] text-white">Semua</button>
+              <button type="button" data-filter="wrong" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Salah Saja</button>
+              <button type="button" data-filter="correct" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Benar Saja</button>
+            </div>
+          </div>
+
+          <div id="review-list" class="space-y-5"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODAL OVERLAY ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-slate-200 my-auto max-h-[90vh] overflow-y-auto">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Judul Modal</h3>
+      <div id="modal-body" class="text-sm text-slate-600 mb-6"></div>
+      <div id="modal-actions" class="flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINTABLE A4 CERTIFICATE ==================== -->
+  <div id="print-certificate">
+    <div class="cert-border">
+      <div style="text-align:center; border-bottom:2px solid #1e3a8a; padding-bottom:16px; margin-bottom:20px;">
+        <div style="font-size:12px; letter-spacing:2px; color:#1e3a8a; font-weight:700; text-transform:uppercase;">
+          SIMULASI COMPUTER-BASED TESTING (CBT)
+        </div>
+        <h1 style="font-size:26px; font-weight:800; color:#0f172a; margin:6px 0 4px;">
+          SERTIFIKAT HASIL UJIAN JFT-BASIC A2.2
+        </h1>
+        <div style="font-size:13px; color:#475569;">
+          国際交流基金日本語基礎テスト 模擬試験（聴解なし・50問）
+        </div>
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:13px;">
+        <tr>
+          <td style="padding:6px 0; width:30%; color:#475569;">Nama Lengkap</td>
+          <td style="padding:6px 0; font-weight:700; font-size:15px;" id="cert-name">-</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0; color:#475569;">Kelas / LPK</td>
+          <td style="padding:6px 0; font-weight:600;" id="cert-class">-</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0; color:#475569;">Nomor Peserta</td>
+          <td style="padding:6px 0; font-weight:600;" id="cert-id">-</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0; color:#475569;">Tanggal Ujian</td>
+          <td style="padding:6px 0; font-weight:600;" id="cert-date">-</td>
+        </tr>
+        <tr>
+          <td style="padding:6px 0; color:#475569;">Lama Pengerjaan</td>
+          <td style="padding:6px 0; font-weight:600;" id="cert-duration">-</td>
+        </tr>
+      </table>
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:18px; text-align:center; margin-bottom:20px;">
+        <div style="font-size:12px; color:#475569; text-transform:uppercase; font-weight:700;">Total Skor (Skala JFT-Basic)</div>
+        <div style="font-size:40px; font-weight:900; color:#0f294a; margin:4px 0;">
+          <span id="cert-score">0</span> <span style="font-size:18px; color:#64748b; font-weight:600;">/ 250</span>
+        </div>
+        <div id="cert-status" style="display:inline-block; padding:6px 18px; border-radius:999px; font-weight:800; font-size:14px; border:2px solid #059669; color:#059669;">
+          LULUS (合格)
+        </div>
+        <div style="font-size:11px; color:#64748b; margin-top:6px;">Batas Kelulusan Minimal: 200 Poin</div>
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; margin-bottom:28px; font-size:13px;">
+        <thead>
+          <tr style="background:#0f294a; color:#ffffff;">
+            <th style="padding:8px 10px; text-align:left; border:1px solid #0f294a;">Bagian Ujian</th>
+            <th style="padding:8px 10px; text-align:center; border:1px solid #0f294a;">Benar</th>
+            <th style="padding:8px 10px; text-align:center; border:1px solid #0f294a;">Skor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #cbd5e1;">1. 文字と語彙 (Moji to Goi)</td>
+            <td style="padding:8px 10px; text-align:center; border:1px solid #cbd5e1;" id="cert-s1-c">0 / 20</td>
+            <td style="padding:8px 10px; text-align:center; font-weight:700; border:1px solid #cbd5e1;" id="cert-s1-s">0 / 100</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #cbd5e1;">2. 会話と表現 (Kaiwa to Hyougen)</td>
+            <td style="padding:8px 10px; text-align:center; border:1px solid #cbd5e1;" id="cert-s2-c">0 / 15</td>
+            <td style="padding:8px 10px; text-align:center; font-weight:700; border:1px solid #cbd5e1;" id="cert-s2-s">0 / 75</td>
+          </tr>
+          <tr>
+            <td style="padding:8px 10px; border:1px solid #cbd5e1;">3. 読解 (Dokkai)</td>
+            <td style="padding:8px 10px; text-align:center; border:1px solid #cbd5e1;" id="cert-s3-c">0 / 15</td>
+            <td style="padding:8px 10px; text-align:center; font-weight:700; border:1px solid #cbd5e1;" id="cert-s3-s">0 / 75</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="display:flex; justify-content:space-between; margin-top:36px; font-size:12px;">
+        <div style="text-align:center; width:40%;">
+          <div style="margin-bottom:54px; color:#475569;">Peserta Ujian,</div>
+          <div style="border-top:1px solid #334155; padding-top:6px; font-weight:700;" id="cert-sign-student">Nama Peserta</div>
+        </div>
+        <div style="text-align:center; width:40%;">
+          <div style="margin-bottom:54px; color:#475569;">Penguji / Instruktur Bahasa Jepang,</div>
+          <div style="border-top:1px solid #334155; padding-top:6px; font-weight:700;">( _________________________ )</div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px; font-size:10px; color:#94a3b8; text-align:center;">
+        Dokumen ini diterbitkan secara otomatis oleh Sistem CBT Simulasi JFT-Basic A2.2. Catatan Pelanggaran Anti-Cheat: <span id="cert-strikes">0</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. NANO BANANA (GEMINI IMAGE API) CONFIG & EMBEDDED IMAGES
+         ===================================================================== */
+      // Marker khusus untuk fitur Ekspor index.html Mandiri (GitHub Pages / Netlify Drop)
+      const EMBEDDED_IMAGES = {}; // __EMBEDDED_IMAGES_MARKER__
+
+      const Q_IMAGE_META = {
+        1: {
+          label: 'Pasar (市場・いちば)',
+          icon: '🏪',
+          caption: 'Suasana pasar tradisional Jepang dengan kios sayur & buah',
+          prompt: 'Clean modern Japanese language textbook flat illustration style, bright natural morning colors, crisp lines, detailed, NO text, NO letters, NO numbers, NO signs with writing. A lively traditional Japanese morning market street with wooden stalls overflowing with fresh colorful vegetables and fruits, friendly vendors and shoppers walking with eco-bags.'
+        },
+        2: {
+          label: 'Gunting (はさみ)',
+          icon: '✂️',
+          caption: 'Gunting dilingkari merah di atas kertas',
+          prompt: 'Clean modern Japanese language textbook flat illustration style, bright natural colors, crisp lines, detailed, NO text, NO letters, NO numbers. Close-up view of a hand using metal scissors with blue and red handles to cut colored paper on a wooden desk. Draw a very clear, thick bright RED hand-drawn circle prominently encircling the scissors to highlight the scissors as the quiz object.'
+        },
+        3: {
+          label: 'Rice Cooker (炊飯器・すいはんき)',
+          icon: '🍚',
+          caption: 'Penanak nasi listrik putih dengan nasi hangat mengepul',
+          prompt: 'Clean modern Japanese language textbook flat illustration style, bright natural colors, crisp lines, detailed, NO text, NO letters, NO numbers on the buttons or display. A white Japanese electric rice cooker sitting on a clean wooden kitchen counter, lid open showing fluffy freshly cooked white rice with gentle steam rising, and a white plastic rice paddle (shamoji) resting next to it.'
+        },
+        4: {
+          label: 'Sendok (スプーン)',
+          icon: '🥄',
+          caption: 'Sendok makan logam di samping mangkuk sup hangat',
+          prompt: 'Clean modern Japanese language textbook flat illustration style, bright natural colors, crisp lines, detailed, NO text, NO letters, NO numbers. Close-up view of a hand holding a shiny silver metal tablespoon over a wooden dining table, next to a warm ceramic bowl of vegetable soup on a linen placemat.'
+        },
+        5: {
+          label: 'Sapu Tangan (ハンカチ)',
+          icon: '🟦',
+          caption: 'Sapu tangan kain motif kotak-kotak biru terlipat rapi',
+          prompt: 'Clean modern Japanese language textbook flat illustration style, bright natural colors, crisp lines, detailed, NO text, NO letters, NO numbers. Close-up view of a hand holding a neatly folded light blue and white plaid cotton handkerchief resting on a warm wooden desk.'
+        }
+      };
+
+      /* =====================================================================
+         2. SHARED DOKKAI REALIA DOCUMENTS (Q41–Q42 & Q47–Q48)
+         ===================================================================== */
+      const REALIA_FLEA_MARKET = `
+        <div class="rounded-xl border-2 border-amber-400 bg-gradient-to-b from-amber-50 to-white p-5 shadow-xs jp-text text-sm sm:text-base">
+          <div class="text-center border-b-2 border-amber-300 pb-3 mb-3">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold mb-1">イベントポスター</span>
+            <h4 class="text-lg sm:text-xl font-extrabold text-amber-900">
+              <ruby>春<rt>はる</rt></ruby>のフリーマーケットのお<ruby>知<rt>し</rt></ruby>らせ
+            </h4>
+          </div>
+          <p class="mb-3 text-slate-700">
+            <ruby>洋服<rt>ようふく</rt></ruby>、おもちゃ、<ruby>本<rt>ほん</rt></ruby>、<ruby>食器<rt>しょっき</rt></ruby>など、いろいろなものが<ruby>安<rt>やす</rt></ruby>く<ruby>買<rt>か</rt></ruby>えます！ぜひ<ruby>遊<rt>あそ</rt></ruby>びに<ruby>来<rt>き</rt></ruby>てください。
+          </p>
+          <div class="bg-white rounded-lg border border-amber-200 p-3 space-y-1.5 text-sm">
+            <div><strong><ruby>日時<rt>にちじ</rt></ruby>：</strong> 4<ruby>月<rt>がつ</rt></ruby>19<ruby>日<rt>にち</rt></ruby>（<ruby>日<rt>にち</rt></ruby>）10:00〜15:00</div>
+            <div><strong><ruby>場所<rt>ばしょ</rt></ruby>：</strong> みどり<ruby>公園<rt>こうえん</rt></ruby> <ruby>広場<rt>ひろば</rt></ruby></div>
+            <div><strong><ruby>入場料<rt>にゅうじょうりょう</rt></ruby>：</strong> <ruby>無料<rt>むりょう</rt></ruby></div>
+            <div class="text-red-700 font-semibold">
+              ※ <ruby>雨<rt>あめ</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>です。（<ruby>当日<rt>とうじつ</rt></ruby><ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>にホームページでお<ruby>知<rt>し</rt></ruby>らせします）
+            </div>
+            <div>
+              ※ <ruby>売<rt>う</rt></ruby>りたい<ruby>人<rt>ひと</rt></ruby>は、4<ruby>月<rt>がつ</rt></ruby>10<ruby>日<rt>か</rt></ruby>までに<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>んでください。（1<ruby>場所<rt>ばしょ</rt></ruby> 500<ruby>円<rt>えん</rt></ruby>）
+            </div>
+          </div>
+        </div>`;
+
+      const REALIA_FAREWELL_EMAIL = `
+        <div class="rounded-xl border border-slate-300 bg-white shadow-xs overflow-hidden jp-text text-sm sm:text-base">
+          <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 text-xs sm:text-sm space-y-1">
+            <div><span class="text-slate-500 font-semibold">件名：</span> <ruby>佐藤<rt>さとう</rt></ruby>さんの<ruby>送別会<rt>そうべつかい</rt></ruby>のご<ruby>案内<rt>あんない</rt></ruby></div>
+            <div><span class="text-slate-500 font-semibold">差出人：</span> <ruby>営業部<rt>えいぎょうぶ</rt></ruby> <ruby>高橋<rt>たかはし</rt></ruby></div>
+          </div>
+          <div class="p-4 sm:p-5 space-y-3 text-slate-800">
+            <p>みなさん、お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>です。<ruby>高橋<rt>たかはし</rt></ruby>です。</p>
+            <p>
+              <ruby>来月<rt>らいげつ</rt></ruby><ruby>大阪<rt>おおさか</rt></ruby>の<ruby>支店<rt>してん</rt></ruby>へ<ruby>転勤<rt>てんきん</rt></ruby>する<ruby>佐藤<rt>さとう</rt></ruby>さんの<ruby>送別会<rt>そうべつかい</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。
+            </p>
+            <div class="bg-blue-50/70 border border-blue-200 rounded-lg p-3 text-sm space-y-1">
+              <div><strong><ruby>日時<rt>にちじ</rt></ruby>：</strong> 3<ruby>月<rt>がつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>（<ruby>金<rt>きん</rt></ruby>）18:30〜20:30</div>
+              <div><strong><ruby>場所<rt>ばしょ</rt></ruby>：</strong> 居酒屋「さくら」（<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて3<ruby>分<rt>ぷん</rt></ruby>）</div>
+              <div><strong><ruby>会費<rt>かいひ</rt></ruby>：</strong> 4,000<ruby>円<rt>えん</rt></ruby>（プレゼント<ruby>代<rt>だい</rt></ruby>を<ruby>含<rt>ふく</rt></ruby>みます）</div>
+            </div>
+            <p>
+              <ruby>参加<rt>さんか</rt></ruby>できる<ruby>人<rt>ひと</rt></ruby>は、3<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>か</rt></ruby>（<ruby>金<rt>きん</rt></ruby>）までに<ruby>私<rt>わたし</rt></ruby>にメールで<ruby>連絡<rt>れんらく</rt></ruby>してください。<ruby>会費<rt>かいひ</rt></ruby>は<ruby>当日<rt>とうじつ</rt></ruby><ruby>お店<rt>みせ</rt></ruby>で<ruby>集<rt>あつ</rt></ruby>めます。
+            </p>
+          </div>
+        </div>`;
+
+      /* =====================================================================
+         3. QUESTION BANK (50 AUTHENTIC JFT-BASIC A2.2 QUESTIONS)
+         ===================================================================== */
+      const QUESTIONS = [
+        // ==================== BAGIAN 1: MOJI TO GOI (1–20) ====================
+        // Q1–Q5: Gambar Ilustrasi HD Nano Banana
+        {
+          id: 1, section: 1, sectionName: '文字と語彙',
+          instruction: '絵を見て、正しい言葉を選んでください。',
+          imageId: 1,
+          question: '<ruby>絵<rt>え</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。',
+          options: ['いちば', 'びょういん', 'こうじょう', 'ぎんこう'],
+          answer: 0,
+          explanation: 'Gambar menunjukkan suasana pasar tradisional (市場 / いちば). Pilihan lain: びょういん (rumah sakit), こうじょう (pabrik), ぎんこう (bank).'
+        },
+        {
+          id: 2, section: 1, sectionName: '文字と語彙',
+          instruction: '絵を見て、正しい言葉を選んでください。',
+          imageId: 2,
+          question: '<ruby>絵<rt>え</rt></ruby>の<ruby>赤<rt>あか</rt></ruby>い<ruby>丸<rt>まる</rt></ruby>の<ruby>物<rt>もの</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。',
+          options: ['ホッチキス', 'はさみ', 'けしゴム', '定規（じょうぎ）'],
+          answer: 1,
+          explanation: 'Benda yang dilingkari merah pada gambar adalah gunting (はさみ). Pilihan lain: ホッチキス (stapler), けしゴム (penghapus), じょうぎ (penggaris).'
+        },
+        {
+          id: 3, section: 1, sectionName: '文字と語彙',
+          instruction: '絵を見て、正しい言葉を選んでください。',
+          imageId: 3,
+          question: '<ruby>絵<rt>え</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。',
+          options: ['せんたくき', 'れいぞうこ', 'すいはんき', 'そうじき'],
+          answer: 2,
+          explanation: 'Gambar menunjukkan penanak nasi listrik / rice cooker (炊飯器 / すいはんき). Pilihan lain: せんたくき (mesin cuci), れいぞうこ (kulkas), そうじき (vacuum cleaner).'
+        },
+        {
+          id: 4, section: 1, sectionName: '文字と語彙',
+          instruction: '絵を見て、正しい言葉を選んでください。',
+          imageId: 4,
+          question: '<ruby>絵<rt>え</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。',
+          options: ['ナイフ', 'フォーク', 'はし', 'スプーン'],
+          answer: 3,
+          explanation: 'Gambar menunjukkan sendok makan (スプーン). Pilihan lain: ナイフ (pisau), フォーク (garpu), はし (sumpit).'
+        },
+        {
+          id: 5, section: 1, sectionName: '文字と語彙',
+          instruction: '絵を見て、正しい言葉を選んでください。',
+          imageId: 5,
+          question: '<ruby>絵<rt>え</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>正<rt>ただ</rt></ruby>しい<ruby>言葉<rt>ことば</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。',
+          options: ['ハンカチ', 'マフラー', 'てぶくろ', 'くつした'],
+          answer: 0,
+          explanation: 'Gambar menunjukkan sapu tangan kain (ハンカチ). Pilihan lain: マフラー (syal), てぶくろ (sarung tangan), くつした (kaus kaki).'
+        },
+
+        // Q6–Q12: Membaca Kanji (TANPA furigana pada kata target yang digarisbawahi)
+        {
+          id: 6, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: '<ruby>駅<rt>えき</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くに<ruby>新<rt>あたら</rt></ruby>しい<span class="target-word">建物</span>ができました。',
+          options: ['たてもの', 'たべもの', 'のみもの', 'かいもの'],
+          answer: 0,
+          explanation: 'Kanji 「建物」 dibaca 「たてもの」 yang artinya "bangunan / gedung".'
+        },
+        {
+          id: 7, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: '<ruby>明日<rt>あした</rt></ruby>は<ruby>大切<rt>たいせつ</rt></ruby>な<span class="target-word">会議</span>があります。',
+          options: ['かいわ', 'かいしゃ', 'かいぎ', 'かいもの'],
+          answer: 2,
+          explanation: 'Kanji 「会議」 dibaca 「かいぎ」 yang artinya "rapat / meeting".'
+        },
+        {
+          id: 8, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: 'この<ruby>荷物<rt>にもつ</rt></ruby>はとても<span class="target-word">軽い</span>ので、<ruby>一人<rt>ひとり</rt></ruby>で<ruby>運<rt>はこ</rt></ruby>べます。',
+          options: ['おもい', 'かるい', 'ひろい', 'せまい'],
+          answer: 1,
+          explanation: 'Kanji 「軽い」 dibaca 「かるい」 yang artinya "ringan".'
+        },
+        {
+          id: 9, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: '<ruby>日本<rt>にほん</rt></ruby>の<span class="target-word">生活</span>にはもう<ruby>慣<rt>な</rt></ruby>れましたか。',
+          options: ['せいかつ', 'せいと', 'せいじ', 'せいかい'],
+          answer: 0,
+          explanation: 'Kanji 「生活」 dibaca 「せいかつ」 yang artinya "kehidupan sehari-hari".'
+        },
+        {
+          id: 10, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: '<ruby>週末<rt>しゅうまつ</rt></ruby>に<ruby>友達<rt>ともだち</rt></ruby>と<ruby>映画<rt>えいが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る<span class="target-word">予定</span>です。',
+          options: ['よやく', 'よてい', 'ようい', 'ようじ'],
+          answer: 1,
+          explanation: 'Kanji 「予定」 dibaca 「よてい」 yang artinya "rencana / jadwal".'
+        },
+        {
+          id: 11, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: '<ruby>部屋<rt>へや</rt></ruby>の<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>すのを<span class="target-word">忘れました</span>。',
+          options: ['わかれました', 'わらいました', 'わすれました', 'わたしました'],
+          answer: 2,
+          explanation: 'Kanji 「忘れました」 dibaca 「わすれました」 yang artinya "lupa".'
+        },
+        {
+          id: 12, section: 1, sectionName: '文字と語彙',
+          instruction: '下線の言葉の読み方として、最もよいものを一つ選んでください。',
+          question: '<ruby>交差点<rt>こうさてん</rt></ruby>では<ruby>車<rt>くるま</rt></ruby>に<span class="target-word">注意</span>してください。',
+          options: ['ちゅうもん', 'ちゅうし', 'ちゅうしゃ', 'ちゅうい'],
+          answer: 3,
+          explanation: 'Kanji 「注意」 dibaca 「ちゅうい」 yang artinya "berhati-hati / perhatian".'
+        },
+
+        // Q13–Q20: Melengkapi Kalimat (Kosakata A2.2)
+        {
+          id: 13, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: '<ruby>風邪<rt>かぜ</rt></ruby>をひいたので、<ruby>今日<rt>きょう</rt></ruby>は<ruby>会社<rt>かいしゃ</rt></ruby>を（　　）ことにしました。',
+          options: ['<ruby>休<rt>やす</rt></ruby>む', '<ruby>働<rt>はたら</rt></ruby>く', '<ruby>急<rt>いそ</rt></ruby>ぐ', '<ruby>届<rt>とど</rt></ruby>く'],
+          answer: 0,
+          explanation: 'Karena masuk angin, diputuskan untuk "libur / tidak masuk" (休む) kantor hari ini.'
+        },
+        {
+          id: 14, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: '<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>傘<rt>かさ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れてしまったので、<ruby>駅員<rt>えきいん</rt></ruby>さんに（　　）しました。',
+          options: ['<ruby>紹介<rt>しょうかい</rt></ruby>', '<ruby>相談<rt>そうだん</rt></ruby>', '<ruby>運動<rt>うんどう</rt></ruby>', '<ruby>招待<rt>しょうたい</rt></ruby>'],
+          answer: 1,
+          explanation: '「相談する」 (berkonsultasi / menanyakan bantuan) adalah kata yang tepat saat melapor payung tertinggal kepada petugas stasiun.'
+        },
+        {
+          id: 15, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: 'このスーパーは<ruby>野菜<rt>やさい</rt></ruby>が<ruby>安<rt>やす</rt></ruby>くて（　　）なので、よく<ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>きます。',
+          options: ['<ruby>危険<rt>きけん</rt></ruby>', '<ruby>複雑<rt>ふくざつ</rt></ruby>', '<ruby>新鮮<rt>しんせん</rt></ruby>', '<ruby>不便<rt>ふべん</rt></ruby>'],
+          answer: 2,
+          explanation: '「新鮮（しんせん）」 artinya "segar", sangat cocok untuk menggambarkan sayuran di supermarket.'
+        },
+        {
+          id: 16, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: '<ruby>工場<rt>こうじょう</rt></ruby>で<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に、かならず<ruby>安全<rt>あんぜん</rt></ruby>を（　　）してください。',
+          options: ['<ruby>確認<rt>かくにん</rt></ruby>', '<ruby>参加<rt>さんか</rt></ruby>', '<ruby>見学<rt>けんがく</rt></ruby>', '<ruby>卒業<rt>そつぎょう</rt></ruby>'],
+          answer: 0,
+          explanation: '「確認する（かくにんする）」 artinya "memastikan / mengecek". Sebelum memakai mesin di pabrik, wajib mengecek keamanan.'
+        },
+        {
+          id: 17, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: '<ruby>暑<rt>あつ</rt></ruby>いですね。<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、エアコンを（　　）もいいですか。',
+          options: ['<ruby>消<rt>け</rt></ruby>して', 'つけて', '<ruby>閉<rt>し</rt></ruby>めて', '<ruby>止<rt>と</rt></ruby>めて'],
+          answer: 1,
+          explanation: 'Karena panas, kata yang tepat untuk menyalakan AC adalah 「つける」 (エアコンをつけてもいいですか).'
+        },
+        {
+          id: 18, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: 'パソコンが（　　）しまって、<ruby>画面<rt>がめん</rt></ruby>がつきません。',
+          options: ['<ruby>直<rt>なお</rt></ruby>って', '<ruby>割<rt>わ</rt></ruby>れて', '<ruby>壊<rt>こわ</rt></ruby>れて', '<ruby>汚<rt>よご</rt></ruby>れて'],
+          answer: 2,
+          explanation: 'Untuk barang elektronik/mesin yang rusak digunakan 「壊れる（こわれる）」. 「割れる」 untuk kaca/piring pecah.'
+        },
+        {
+          id: 19, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: '<ruby>明日<rt>あした</rt></ruby>の<ruby>飛行機<rt>ひこうき</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby>7<ruby>時<rt>じ</rt></ruby>なので、もう<ruby>旅行<rt>りょこう</rt></ruby>の（　　）を<ruby>終<rt>お</rt></ruby>わらせました。',
+          options: ['<ruby>準備<rt>じゅんび</rt></ruby>', '<ruby>修理<rt>しゅうり</rt></ruby>', '<ruby>復習<rt>ふくしゅう</rt></ruby>', '<ruby>案内<rt>あんない</rt></ruby>'],
+          answer: 0,
+          explanation: '「準備（じゅんび）」 artinya "persiapan". Karena pesawat jam 7 pagi, persiapan perjalanan sudah diselesaikan.'
+        },
+        {
+          id: 20, section: 1, sectionName: '文字と語彙',
+          instruction: '（　）に入る最もよい言葉を一つ選んでください。',
+          question: '<ruby>仕事<rt>しごと</rt></ruby>の<ruby>後<rt>あと</rt></ruby>で、<ruby>同僚<rt>どうりょう</rt></ruby>と<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で（　　）する<ruby>約束<rt>やくそく</rt></ruby>です。',
+          options: ['<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>し', '<ruby>待<rt>ま</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ', '<ruby>片付<rt>かたづ</rt></ruby>け', '<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>え'],
+          answer: 1,
+          explanation: '「待ち合わせ（まちあわせ）」 artinya "janjian bertemu di suatu tempat".'
+        },
+
+        // ==================== BAGIAN 2: KAIWA TO HYOUGEN (21–35) ====================
+        {
+          id: 21, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「すみません、この<ruby>書類<rt>しょるい</rt></ruby>、コピーしてもいいですか。」<br>B：「ええ、どうぞ。（　　）。」',
+          options: ['<ruby>構<rt>かま</rt></ruby>いませんよ', '<ruby>残念<rt>ざんねん</rt></ruby>ですね', 'ごちそうさまでした', 'お<ruby>大事<rt>だいじ</rt></ruby>に'],
+          answer: 0,
+          explanation: '「構いませんよ（かまいませんよ）」 artinya "tidak apa-apa / silakan saja", respons sopan untuk memberi izin.'
+        },
+        {
+          id: 22, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>田中<rt>たなか</rt></ruby>さん、お<ruby>先<rt>さき</rt></ruby>に<ruby>失礼<rt>しつれい</rt></ruby>します。」<br>B：「はい、（　　）。また<ruby>明日<rt>あした</rt></ruby>。」',
+          options: ['いらっしゃいませ', 'お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>でした', 'はじめまして', 'おじゃまします'],
+          answer: 1,
+          explanation: 'Saat rekan kerja pamit pulang 「お先に失礼します」, balasan standarnya adalah 「お疲れ様でした」.'
+        },
+        {
+          id: 23, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>土曜日<rt>どようび</rt></ruby>、みんなでバーベキューをするんですが、アリさんも<ruby>来<rt>き</rt></ruby>ませんか。」<br>B：「いいですね。（　　）。」',
+          options: ['ぜひ<ruby>参加<rt>さんか</rt></ruby>したいです', 'ちょっと<ruby>用事<rt>ようじ</rt></ruby>があって', 'あまり<ruby>好<rt>す</rt></ruby>きじゃないです', 'もう<ruby>終<rt>お</rt></ruby>わりました'],
+          answer: 0,
+          explanation: 'Karena B merespons positif dengan 「いいですね」, lanjutan yang tepat adalah 「ぜひ参加したいです」 (saya sangat ingin ikut).'
+        },
+        {
+          id: 24, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「あのう、<ruby>市役所<rt>しやくしょ</rt></ruby>へはどうやって<ruby>行<rt>い</rt></ruby>けばいいですか。」<br>B：「この<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>行<rt>い</rt></ruby>って、2つ<ruby>目<rt>め</rt></ruby>の<ruby>信号<rt>しんごう</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に（　　）。」',
+          options: ['<ruby>曲<rt>ま</rt></ruby>がってください', '<ruby>渡<rt>わた</rt></ruby>ってください', '<ruby>上<rt>のぼ</rt></ruby>ってください', '<ruby>降<rt>お</rt></ruby>りてください'],
+          answer: 0,
+          explanation: 'Untuk belok kanan/kiri di lampu lalu lintas digunakan 「曲がる（まがる）」 → 「右に曲がってください」.'
+        },
+        {
+          id: 25, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「すみません、このセーター、もう<ruby>少<rt>すこ</rt></ruby>し<ruby>大<rt>おお</rt></ruby>きいサイズはありますか。」<br><ruby>店員<rt>てんいん</rt></ruby>：「<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください。<ruby>今<rt>いま</rt></ruby>（　　）。」',
+          options: ['<ruby>調<rt>しら</rt></ruby>べてきます', '<ruby>買<rt>か</rt></ruby>ってきます', '<ruby>食べ<rt>た</rt></ruby>てきます', '<ruby>作<rt>つく</rt></ruby>ってきます'],
+          answer: 0,
+          explanation: 'Pelayan toko mengecek stok ukuran baju dengan ungkapan 「今調べてきます」 (saya cek dulu sebentar).'
+        },
+        {
+          id: 26, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>荷物<rt>にもつ</rt></ruby>、<ruby>重<rt>おも</rt></ruby>そうですね。<ruby>半分<rt>はんぶん</rt></ruby><ruby>持<rt>も</rt></ruby>ちましょうか。」<br>B：「すみません。（　　）。」',
+          options: ['<ruby>助<rt>たす</rt></ruby>かります', 'どういたしまして', '<ruby>気<rt>き</rt></ruby>をつけてください', '<ruby>結構<rt>けっこう</rt></ruby>です、お<ruby>願<rt>ねが</rt></ruby>いします'],
+          answer: 0,
+          explanation: '「助かります（たすかります）」 artinya "sangat terbantu", ungkapan alami saat menerima tawaran bantuan.'
+        },
+        {
+          id: 27, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>日本語<rt>にほんご</rt></ruby>の<ruby>勉強<rt>べんきょう</rt></ruby>はどうですか。」<br>B：「<ruby>漢字<rt>かんじ</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しいですが、<ruby>少<rt>すこ</rt></ruby>しずつ（　　）。」',
+          options: ['<ruby>読<rt>よ</rt></ruby>めるようになりました', '<ruby>読<rt>よ</rt></ruby>むところです', '<ruby>読<rt>よ</rt></ruby>まなければなりません', '<ruby>読<rt>よ</rt></ruby>んだばかりです'],
+          answer: 0,
+          explanation: 'Pola 「〜ようになりました」 menyatakan perubahan kemampuan (sedikit demi sedikit mulai bisa membaca).'
+        },
+        {
+          id: 28, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「あ、バスが<ruby>遅<rt>おく</rt></ruby>れているみたいですね。」<br>B：「そうですね。<ruby>会議<rt>かいぎ</rt></ruby>に<ruby>間<rt>ま</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わないかもしれないので、<ruby>会社<rt>かいしゃ</rt></ruby>に（　　）。」',
+          options: ['<ruby>連絡<rt>れんらく</rt></ruby>しておきます', '<ruby>連絡<rt>れんらく</rt></ruby>してあります', '<ruby>連絡<rt>れんらく</rt></ruby>してしまいました', '<ruby>連絡<rt>れんらく</rt></ruby>してみます'],
+          answer: 0,
+          explanation: 'Pola 「〜ておきます」 berarti melakukan sesuatu terlebih dahulu sebagai antisipasi (saya hubungi kantor dulu).'
+        },
+        {
+          id: 29, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「すみません、<ruby>今<rt>いま</rt></ruby>ちょっとお<ruby>時間<rt>じかん</rt></ruby>よろしいでしょうか。」<br>B：「はい、（　　）。」',
+          options: ['<ruby>何<rt>なん</rt></ruby>でしょうか', 'お<ruby>待<rt>ま</rt></ruby>たせしました', 'こちらこそ', 'いってらっしゃい'],
+          answer: 0,
+          explanation: 'Saat seseorang meminta waktu sebentar, jawaban sopan yang tepat adalah 「何でしょうか」 (ada perlu apa?).'
+        },
+        {
+          id: 30, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>鈴木<rt>すずき</rt></ruby>さん、<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>金曜日<rt>きんようび</rt></ruby>に<ruby>食事<rt>しょくじ</rt></ruby>でもいかがですか。」<br>B：「すみません。<ruby>金曜日<rt>きんようび</rt></ruby>はちょっと（　　）。」',
+          options: ['<ruby>都合<rt>つごう</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いんです', '<ruby>暇<rt>ひま</rt></ruby>なんです', '<ruby>楽<rt>たの</rt></ruby>しみなんです', '<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>なんです'],
+          answer: 0,
+          explanation: '「都合が悪いんです（つごうがわるいんです）」 adalah cara sopan menolak ajakan karena berhalangan/tidak cocok waktunya.'
+        },
+        {
+          id: 31, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「この<ruby>機械<rt>きかい</rt></ruby>の<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>がわからないんですが……。」<br>B：「ここを<ruby>押<rt>お</rt></ruby>せば<ruby>動<rt>うご</rt></ruby>きますよ。<ruby>一度<rt>いちど</rt></ruby>（　　）。」',
+          options: ['やってみてください', 'やめてください', 'やらないでください', 'やってしまいました'],
+          answer: 0,
+          explanation: 'Pola 「〜てみてください」 artinya "silakan coba lakukan".'
+        },
+        {
+          id: 32, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「うわあ、<ruby>外<rt>そと</rt></ruby>がすごく<ruby>暗<rt>くら</rt></ruby>くなりましたね。」<br>B：「本当ですね。<ruby>今<rt>いま</rt></ruby>にも<ruby>雨<rt>あめ</rt></ruby>が（　　）。」',
+          options: ['<ruby>降<rt>ふ</rt></ruby>りそうですね', '<ruby>降<rt>ふ</rt></ruby>ったそうです', '<ruby>降<rt>ふ</rt></ruby>るはずです', '<ruby>降<rt>ふ</rt></ruby>るためです'],
+          answer: 0,
+          explanation: 'Pola 「Vます + そうです」 menyatakan perkiraan berdasarkan penglihatan (sepertinya sebentar lagi akan turun hujan).'
+        },
+        {
+          id: 33, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>駅<rt>えき</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>にできたラーメン<ruby>屋<rt>や</rt></ruby>、<ruby>行<rt>い</rt></ruby>きましたか。」<br>B：「まだです。でも、すごくおいしい（　　）。」',
+          options: ['そうですよ', 'つもりですよ', 'はずですよ', 'ところですよ'],
+          answer: 0,
+          explanation: 'Pola 「普通形 + そうです」 (kabar angin/katanya) tepat karena B belum pernah pergi ke sana ("katanya sangat enak").'
+        },
+        {
+          id: 34, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「すみません、<ruby>注文<rt>ちゅうもん</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。コーヒーを2つください。」<br><ruby>店員<rt>てんいん</rt></ruby>：「かしこまりました。ホットとアイス、（　　）。」',
+          options: ['どちらになさいますか', 'いくらですか', 'どこですか', 'いつですか'],
+          answer: 0,
+          explanation: '「どちらになさいますか」 adalah bentuk hormat dari 「どちらにしますか」 (mau pilih yang mana: panas atau dingin?).'
+        },
+        {
+          id: 35, section: 2, sectionName: '会話と表現',
+          instruction: '会話を読んで、（　）に入る最もよいものを一つ選んでください。',
+          question: 'A：「<ruby>国<rt>くに</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>ったら、<ruby>何<rt>なに</rt></ruby>をする<ruby>予定<rt>よてい</rt></ruby>ですか。」<br>B：「<ruby>自分<rt>じぶん</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>を（　　）と<ruby>思<rt>おも</rt></ruby>っています。」',
+          options: ['<ruby>開<rt>ひら</rt></ruby>こう', '<ruby>開<rt>ひら</rt></ruby>いた', '<ruby>開<rt>ひら</rt></ruby>かない', '<ruby>開<rt>ひら</rt></ruby>いて'],
+          answer: 0,
+          explanation: 'Pola 「意向形 (Bentuk Volitional) + と思っています」 menyatakan niat/rencana ("berencana membuka toko sendiri").'
+        },
+
+        // ==================== BAGIAN 3: DOKKAI REALIA JEPANG (36–50) ====================
+        // Q36: Pengumuman Perpustakaan
+        {
+          id: 36, section: 3, sectionName: '読解',
+          instruction: 'お知らせを読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border-2 border-blue-900/20 bg-white p-5 shadow-xs jp-text text-sm sm:text-base">
+              <div class="bg-[#0f294a] text-white px-4 py-2 rounded-lg font-bold text-center mb-3">
+                <ruby>中央図書館<rt>ちゅうおうとしょかん</rt></ruby>からのお<ruby>知<rt>し</rt></ruby>らせ
+              </div>
+              <p class="mb-2">
+                <ruby>本<rt>ほん</rt></ruby>の<ruby>整理<rt>せいり</rt></ruby>のため、6<ruby>月<rt>がつ</rt></ruby>15<ruby>日<rt>にち</rt></ruby>（<ruby>月<rt>げつ</rt></ruby>）から6<ruby>月<rt>がつ</rt></ruby>17<ruby>日<rt>にち</rt></ruby>（<ruby>水<rt>すい</rt></ruby>）まで<ruby>休館<rt>きゅうかん</rt></ruby>します。
+              </p>
+              <p class="text-sm bg-blue-50 p-3 rounded-lg border border-blue-100">
+                ※ <ruby>休館中<rt>きゅうかんちゅう</rt></ruby>も、<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>にある「<ruby>返却<rt>へんきゃく</rt></ruby>ポスト」に<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>すことができます。ただし、CDとDVDは<ruby>割<rt>わ</rt></ruby>れることがあるので、18<ruby>日<rt>にち</rt></ruby>（<ruby>木<rt>もく</rt></ruby>）<ruby>以降<rt>いこう</rt></ruby>にカウンターへ<ruby>返<rt>かえ</rt></ruby>してください。
+              </p>
+            </div>`,
+          question: '6<ruby>月<rt>がつ</rt></ruby>16<ruby>日<rt>にち</rt></ruby>（<ruby>火<rt>か</rt></ruby>）にできることは<ruby>何<rt>なん</rt></ruby>ですか。',
+          options: [
+            '<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>むこと',
+            '<ruby>返却<rt>へんきゃく</rt></ruby>ポストに<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>すこと',
+            '<ruby>返却<rt>へんきゃく</rt></ruby>ポストにDVDを<ruby>返<rt>かえ</rt></ruby>すこと',
+            'カウンターで<ruby>新<rt>あたら</rt></ruby>しい<ruby>本<rt>ほん</rt></ruby>を<ruby>借<rt>か</rt></ruby>りること'
+          ],
+          answer: 1,
+          explanation: 'Tanggal 16 Juni perpustakaan tutup (15–17 Juni), namun buku tetap bisa dikembalikan melalui 「返却ポスト」 (kotak pengembalian). CD dan DVD tidak boleh dimasukkan ke kotak.'
+        },
+
+        // Q37: Chat LINE Shift Kafe
+        {
+          id: 37, section: 3, sectionName: '読解',
+          instruction: 'メッセージを読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-2xl border border-slate-300 bg-[#8cabd9]/25 p-4 shadow-xs jp-text text-sm sm:text-base max-w-md mx-auto">
+              <div class="text-center text-xs font-bold text-slate-600 mb-3 bg-white/80 py-1 rounded-full">💬 カフェ「太陽」バイトグループ</div>
+              <div class="space-y-3">
+                <div class="flex flex-col items-start">
+                  <span class="text-[11px] font-bold text-slate-600 ml-1 mb-0.5"><ruby>店長<rt>てんちょう</rt></ruby></span>
+                  <div class="bg-white rounded-2xl rounded-tl-none px-3.5 py-2.5 shadow-xs border border-slate-200 max-w-[90%]">
+                    お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>です。<ruby>明日<rt>あした</rt></ruby>の14<ruby>時<rt>じ</rt></ruby>から18<ruby>時<rt>じ</rt></ruby>のシフト、<ruby>山田<rt>やまだ</rt></ruby>さんが<ruby>熱<rt>ねつ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>みになりました。<ruby>誰<rt>だれ</rt></ruby>か<ruby>代<rt>か</rt></ruby>わりに<ruby>入<rt>はい</rt></ruby>れる<ruby>人<rt>ひと</rt></ruby>はいませんか？
+                  </div>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="text-[11px] font-bold text-slate-600 mr-1 mb-0.5">リナ</span>
+                  <div class="bg-[#8ce66d] rounded-2xl rounded-tr-none px-3.5 py-2.5 shadow-xs max-w-[90%] text-slate-900">
+                    <ruby>店長<rt>てんちょう</rt></ruby>、15<ruby>時<rt>じ</rt></ruby>まで<ruby>大学<rt>だいがく</rt></ruby>の<ruby>授業<rt>じゅぎょう</rt></ruby>があるんですが、15<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>からなら<ruby>入<rt>はい</rt></ruby>れます！
+                  </div>
+                </div>
+                <div class="flex flex-col items-start">
+                  <span class="text-[11px] font-bold text-slate-600 ml-1 mb-0.5"><ruby>店長<rt>てんちょう</rt></ruby></span>
+                  <div class="bg-white rounded-2xl rounded-tl-none px-3.5 py-2.5 shadow-xs border border-slate-200 max-w-[90%]">
+                    ありがとう！じゃあ、15<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>からお<ruby>願<rt>ねが</rt></ruby>いします。
+                  </div>
+                </div>
+              </div>
+            </div>`,
+          question: 'リナさんは<ruby>明日<rt>あした</rt></ruby>、<ruby>何時<rt>なんじ</rt></ruby>から<ruby>働<rt>はたら</rt></ruby>きますか。',
+          options: ['14<ruby>時<rt>じ</rt></ruby>から', '15<ruby>時<rt>じ</rt></ruby>から', '15<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby>から', '18<ruby>時<rt>じ</rt></ruby>から'],
+          answer: 2,
+          explanation: 'Rina ada kuliah sampai jam 15:00 dan bisa masuk kerja mulai jam 15:30, lalu manajer (店長) menyetujuinya.'
+        },
+
+        // Q38: Menu Makan Siang Restoran
+        {
+          id: 38, section: 3, sectionName: '読解',
+          instruction: 'メニューを見て、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border-2 border-orange-300 bg-orange-50/40 p-5 shadow-xs jp-text text-sm sm:text-base">
+              <div class="text-center font-extrabold text-orange-900 text-lg border-b border-orange-200 pb-2 mb-3">
+                🍽 キッチン「ひまわり」ランチメニュー（11:30〜14:00）
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-sm">
+                <div class="bg-white p-2.5 rounded-lg border border-orange-200 flex justify-between">
+                  <span><strong>Aセット：</strong>カレーライス＋サラダ</span><span class="font-bold text-orange-700">850<ruby>円<rt>えん</rt></ruby></span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-orange-200 flex justify-between">
+                  <span><strong>Bセット：</strong>ハンバーグ＋パン＋スープ</span><span class="font-bold text-orange-700">1,000<ruby>円<rt>えん</rt></ruby></span>
+                </div>
+              </div>
+              <div class="text-xs sm:text-sm text-slate-700 bg-white p-3 rounded-lg border border-orange-100 space-y-1">
+                <div>★ すべてのセットに、コーヒーか<ruby>紅茶<rt>こうちゃ</rt></ruby>がつきます。</div>
+                <div>★ ＋150<ruby>円<rt>えん</rt></ruby>で<ruby>大盛<rt>おおも</rt></ruby>りにできます。</div>
+                <div>★ 13<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>に<ruby>注文<rt>ちゅうもん</rt></ruby>した<ruby>方<rt>かた</rt></ruby>には、アイスクリームをサービス（<ruby>無料<rt>むりょう</rt></ruby>）します！</div>
+              </div>
+            </div>`,
+          question: '13<ruby>時<rt>じ</rt></ruby>15<ruby>分<rt>ふん</rt></ruby>にAセットを<ruby>大盛<rt>おおも</rt></ruby>りで<ruby>注文<rt>ちゅうもん</rt></ruby>しました。いくら<ruby>払<rt>はら</rt></ruby>いますか。また、アイスクリームはつきますか。',
+          options: [
+            '850<ruby>円<rt>えん</rt></ruby>、つく',
+            '1,000<ruby>円<rt>えん</rt></ruby>、つく',
+            '1,000<ruby>円<rt>えん</rt></ruby>、つかない',
+            '1,150<ruby>円<rt>えん</rt></ruby>、つく'
+          ],
+          answer: 1,
+          explanation: 'Set A (850 yen) + porsi besar/大盛り (+150 yen) = 1.000 yen. Karena memesan setelah jam 13:00 (13:15), mendapat es krim gratis (つく).'
+        },
+
+        // Q39: Pengumuman Perbaikan Eskalator Stasiun
+        {
+          id: 39, section: 3, sectionName: '読解',
+          instruction: '駅のお知らせを読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border-2 border-slate-700 bg-white overflow-hidden shadow-xs jp-text text-sm sm:text-base">
+              <div class="bg-yellow-400 text-slate-900 font-extrabold px-4 py-2 text-center border-b-2 border-slate-700">
+                ⚠ エスカレーター<ruby>工事<rt>こうじ</rt></ruby>のお<ruby>知<rt>し</rt></ruby>らせ
+              </div>
+              <div class="p-4 sm:p-5 space-y-2">
+                <p>
+                  <ruby>修理<rt>しゅうり</rt></ruby>のため、9<ruby>月<rt>がつ</rt></ruby>2<ruby>日<rt>か</rt></ruby>（<ruby>水<rt>すい</rt></ruby>）から9<ruby>月<rt>がつ</rt></ruby>6<ruby>日<rt>か</rt></ruby>（<ruby>日<rt>にち</rt></ruby>）まで、<strong><ruby>北口<rt>きたぐち</rt></ruby>の<ruby>上<rt>のぼ</rt></ruby>りエスカレーター</strong>が<ruby>使<rt>つか</rt></ruby>えません。
+                </p>
+                <p class="text-sm text-slate-700">
+                  <ruby>下<rt>くだ</rt></ruby>りエスカレーターは<ruby>通常<rt>つうじょう</rt></ruby>どおり<ruby>使<rt>つか</rt></ruby>えます。<ruby>上<rt>うえ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く<ruby>方<rt>かた</rt></ruby>は、<ruby>階段<rt>かいだん</rt></ruby>または<ruby>東口<rt>ひがしぐち</rt></ruby>のエレベーターをご<ruby>利用<rt>りよう</rt></ruby>ください。
+                </p>
+              </div>
+            </div>`,
+          question: '9<ruby>月<rt>がつ</rt></ruby>4<ruby>日<rt>か</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えないものはどれですか。',
+          options: [
+            '<ruby>北口<rt>きたぐち</rt></ruby>の<ruby>上<rt>のぼ</rt></ruby>りエスカレーター',
+            '<ruby>北口<rt>きたぐち</rt></ruby>の<ruby>下<rt>くだ</rt></ruby>りエスカレーター',
+            '<ruby>東口<rt>ひがしぐち</rt></ruby>のエレベーター',
+            '<ruby>階段<rt>かいだん</rt></ruby>'
+          ],
+          answer: 0,
+          explanation: 'Dari tanggal 2–6 September, yang tidak bisa digunakan hanyalah eskalator naik di pintu utara (北口の上りエスカレーター).'
+        },
+
+        // Q40: Brosur Kelas Olahraga Balai Kota
+        {
+          id: 40, section: 3, sectionName: '読解',
+          instruction: '案内を見て、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border border-teal-300 bg-teal-50/40 p-5 shadow-xs jp-text text-sm sm:text-base">
+              <h4 class="font-extrabold text-teal-900 text-base sm:text-lg mb-3">
+                🏃 <ruby>市民体育館<rt>しみんたいいくかん</rt></ruby>・ヨガ<ruby>教室<rt>きょうしつ</rt></ruby>
+              </h4>
+              <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-lg overflow-hidden mb-3">
+                <tbody>
+                  <tr class="border-b border-teal-100"><th class="bg-teal-100/70 p-2 text-left w-1/3"><ruby>日時<rt>にちじ</rt></ruby></th><td class="p-2"><ruby>毎週<rt>まいしゅう</rt></ruby><ruby>水曜日<rt>すいようび</rt></ruby> 19:00〜20:00</td></tr>
+                  <tr class="border-b border-teal-100"><th class="bg-teal-100/70 p-2 text-left"><ruby>参加費<rt>さんかひ</rt></ruby></th><td class="p-2">1<ruby>回<rt>かい</rt></ruby> 500<ruby>円<rt>えん</rt></ruby></td></tr>
+                  <tr><th class="bg-teal-100/70 p-2 text-left"><ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby></th><td class="p-2"><ruby>動<rt>うご</rt></ruby>きやすい<ruby>服<rt>ふく</rt></ruby>、タオル、<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby></td></tr>
+                </tbody>
+              </table>
+              <p class="text-xs sm:text-sm text-teal-900">
+                ※ ヨガマットは<ruby>体育館<rt>たいいくかん</rt></ruby>で<ruby>無料<rt>むりょう</rt></ruby>で<ruby>借<rt>か</rt></ruby>りられます。<ruby>予約<rt>よやく</rt></ruby>はいりません。
+              </p>
+            </div>`,
+          question: 'ヨガ<ruby>教室<rt>きょうしつ</rt></ruby>について、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。',
+          options: [
+            '<ruby>事前<rt>じぜん</rt></ruby>に<ruby>電話<rt>でんわ</rt></ruby>で<ruby>予約<rt>よやく</rt></ruby>しなければならない',
+            'ヨガマットは<ruby>自分<rt>じぶん</rt></ruby>で<ruby>家<rt>いえ</rt></ruby>から<ruby>持<rt>も</rt></ruby>ってくる',
+            'ヨガマットは<ruby>お金<rt>かね</rt></ruby>を<ruby>払<rt>はら</rt></ruby>わずに<ruby>借<rt>か</rt></ruby>りられる',
+            '<ruby>参加費<rt>さんかひ</rt></ruby>は<ruby>無料<rt>むりょう</rt></ruby>である'
+          ],
+          answer: 2,
+          explanation: 'Disebutkan 「ヨガマットは体育館で無料で借りられます」 (matras yoga bisa dipinjam gratis tanpa bayar). Reservasi tidak diperlukan, dan biaya ikut 500 yen.'
+        },
+
+        // Q41–Q42: Poster Pasar Loak (2 Soal)
+        {
+          id: 41, section: 3, sectionName: '読解',
+          instruction: 'ポスターを読んで、質問に答えてください。（41番と42番は同じポスターです）',
+          passage: REALIA_FLEA_MARKET,
+          question: '<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ったとき、フリーマーケットがあるかどうか、どうやって<ruby>知<rt>し</rt></ruby>ることができますか。',
+          options: [
+            '<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>聞<rt>き</rt></ruby>く',
+            '<ruby>当日<rt>とうじつ</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>8<ruby>時<rt>じ</rt></ruby>にホームページを<ruby>見<rt>み</rt></ruby>る',
+            '4<ruby>月<rt>がつ</rt></ruby>10<ruby>日<rt>か</rt></ruby>にメールを<ruby>待<rt>ま</rt></ruby>つ',
+            '<ruby>公園<rt>こうえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>って<ruby>確認<rt>かくにん</rt></ruby>する'
+          ],
+          answer: 1,
+          explanation: 'Pada poster tertulis: 「当日朝8時にホームページでお知らせします」 (diumumkan di website jam 8 pagi pada hari H).'
+        },
+        {
+          id: 42, section: 3, sectionName: '読解',
+          instruction: 'ポスターを読んで、質問に答えてください。（41番と42番は同じポスターです）',
+          passage: REALIA_FLEA_MARKET,
+          question: 'このフリーマーケットで<ruby>物<rt>もの</rt></ruby>を<ruby>売<rt>う</rt></ruby>りたい<ruby>人<rt>ひと</rt></ruby>は、どうしなければなりませんか。',
+          options: [
+            '<ruby>当日<rt>とうじつ</rt></ruby><ruby>直接<rt>ちょくせつ</rt></ruby><ruby>公園<rt>こうえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>けばいい',
+            '<ruby>無料<rt>むりょう</rt></ruby>で<ruby>売<rt>う</rt></ruby>ることができる',
+            '4<ruby>月<rt>がつ</rt></ruby>10<ruby>日<rt>か</rt></ruby>までに<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>む',
+            '4<ruby>月<rt>がつ</rt></ruby>19<ruby>日<rt>にち</rt></ruby>に<ruby>市役所<rt>しやくしょ</rt></ruby>へ<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>む'
+          ],
+          answer: 2,
+          explanation: 'Orang yang ingin berjualan harus mendaftar ke balai kota (市役所) paling lambat 10 April (4月10日まで) dengan biaya 500 yen per lapak.'
+        },
+
+        // Q43: Memo Kantor (伝言メモ)
+        {
+          id: 43, section: 3, sectionName: '読解',
+          instruction: '机の上のメモを読んで、質問に答えてください。',
+          passage: `
+            <div class="realia-sticky rounded-lg p-5 max-w-md mx-auto jp-text text-sm sm:text-base text-slate-800 border border-amber-300">
+              <div class="flex justify-between items-center border-b border-amber-400/50 pb-1.5 mb-2.5 text-xs font-bold text-amber-900">
+                <span>📌 <ruby>伝言<rt>でんごん</rt></ruby>メモ</span>
+                <span>10:30</span>
+              </div>
+              <p class="font-bold mb-1">キムさんへ</p>
+              <p class="mb-2">
+                さっき、ABC<ruby>商事<rt>しょうじ</rt></ruby>の<ruby>森<rt>もり</rt></ruby>さんから<ruby>電話<rt>でんわ</rt></ruby>がありました。<br>
+                <ruby>明日<rt>あした</rt></ruby>の<ruby>打<rt>う</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせの<ruby>時間<rt>じかん</rt></ruby>を、14<ruby>時<rt>じ</rt></ruby>から15<ruby>時<rt>じ</rt></ruby>に<ruby>変更<rt>へんこう</rt></ruby>したいそうです。
+              </p>
+              <p class="mb-2">
+                <ruby>戻<rt>もど</rt></ruby>ったら、<ruby>森<rt>もり</rt></ruby>さんに<ruby>電話<rt>でんわ</rt></ruby>をしてください。
+              </p>
+              <div class="text-right font-bold text-sm">（<ruby>中村<rt>なかむら</rt></ruby>）</div>
+            </div>`,
+          question: 'キムさんは<ruby>席<rt>せき</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ったら、まず<ruby>何<rt>なに</rt></ruby>をしなければなりませんか。',
+          options: [
+            '<ruby>中村<rt>なかむら</rt></ruby>さんにメールを<ruby>送<rt>おく</rt></ruby>る',
+            '<ruby>森<rt>もり</rt></ruby>さんに<ruby>電話<rt>でんわ</rt></ruby>をかける',
+            'ABC<ruby>商事<rt>しょうじ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く',
+            '14<ruby>時<rt>じ</rt></ruby>に<ruby>会議室<rt>かいぎしつ</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く'
+          ],
+          answer: 1,
+          explanation: 'Di memo tertulis 「戻ったら、森さんに電話をしてください」 (kalau sudah kembali, tolong telepon Pak Mori).'
+        },
+
+        // Q44: Email Konfirmasi Hotel
+        {
+          id: 44, section: 3, sectionName: '読解',
+          instruction: 'ホテルからのメールを読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border border-slate-300 bg-white shadow-xs overflow-hidden jp-text text-sm sm:text-base">
+              <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
+                ✉ <ruby>件名<rt>けんめい</rt></ruby>：ご<ruby>予約<rt>よやく</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>（ホテル<ruby>青空<rt>あおぞら</rt></ruby>）
+              </div>
+              <div class="p-4 sm:p-5 space-y-2 text-slate-800">
+                <p>ブディ<ruby>様<rt>さま</rt></ruby>、ご<ruby>予約<rt>よやく</rt></ruby>ありがとうございます。</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                  <li>チェックイン：8<ruby>月<rt>がつ</rt></ruby>10<ruby>日<rt>か</rt></ruby>（15:00〜22:00）</li>
+                  <li>チェックアウト：8<ruby>月<rt>がつ</rt></ruby>12<ruby>日<rt>にち</rt></ruby>（10:00まで）</li>
+                  <li><ruby>朝食<rt>ちょうしょく</rt></ruby>：1<ruby>階<rt>かい</rt></ruby>レストラン（6:30〜9:00）</li>
+                </ul>
+                <p class="text-xs sm:text-sm bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                  ※ チェックインが22<ruby>時<rt>じ</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎる<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>必<rt>かなら</rt></ruby>ずホテルへお<ruby>電話<rt>でんわ</rt></ruby>ください。
+                </p>
+              </div>
+            </div>`,
+          question: 'ブディさんがホテルに<ruby>電話<rt>でんわ</rt></ruby>しなければならないのは、どんなときですか。',
+          options: [
+            '<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby>べないとき',
+            '15<ruby>時<rt>じ</rt></ruby>ちょうどに<ruby>着<rt>つ</rt></ruby>くとき',
+            '<ruby>夜<rt>よる</rt></ruby>10<ruby>時<rt>じ</rt></ruby>より<ruby>遅<rt>おそ</rt></ruby>く<ruby>着<rt>つ</rt></ruby>くとき',
+            '10<ruby>時<rt>じ</rt></ruby>より<ruby>前<rt>まえ</rt></ruby>にチェックアウトするとき'
+          ],
+          answer: 2,
+          explanation: 'Tertulis: 「チェックインが22時を過ぎる場合は、必ずホテルへお電話ください」 (jika check-in lewat jam 22:00 / 10 malam, wajib menelepon hotel).'
+        },
+
+        // Q45: Papan Aturan Taman
+        {
+          id: 45, section: 3, sectionName: '読解',
+          instruction: '公園の看板を読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border-4 border-emerald-700 bg-emerald-50/50 p-5 shadow-xs jp-text text-sm sm:text-base">
+              <div class="text-center font-extrabold text-emerald-900 text-base sm:text-lg mb-3">
+                🌳 <ruby>さくら公園<rt>こうえん</rt></ruby>のルール
+              </div>
+              <ul class="space-y-2 text-sm text-slate-800">
+                <li>① <ruby>公園<rt>こうえん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>では、たばこを<ruby>吸<rt>す</rt></ruby>わないでください。</li>
+                <li>② <ruby>犬<rt>いぬ</rt></ruby>を<ruby>連<rt>つ</rt></ruby>れて<ruby>入<rt>はい</rt></ruby>るときは、<ruby>必<rt>かなら</rt></ruby>ずリード（ひも）をつけてください。</li>
+                <li>③ <ruby>自転車<rt>じてんしゃ</rt></ruby>は<ruby>入口<rt>いりぐち</rt></ruby>の<ruby>駐輪場<rt>ちゅうりんじょう</rt></ruby>に<ruby>止<rt>と</rt></ruby>めて、<ruby>中<rt>なか</rt></ruby>では<ruby>乗<rt>の</rt></ruby>らないでください。</li>
+                <li>④ <ruby>夜<rt>よる</rt></ruby>9<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>は、<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>さないでください。</li>
+              </ul>
+            </div>`,
+          question: 'この<ruby>公園<rt>こうえん</rt></ruby>でしてもいいことはどれですか。',
+          options: [
+            '<ruby>公園<rt>こうえん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>自転車<rt>じてんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>ること',
+            'リードをつけて<ruby>犬<rt>いぬ</rt></ruby>と<ruby>散歩<rt>さんぽ</rt></ruby>すること',
+            '<ruby>ベンチ<rt>べんち</rt></ruby>でたばこを<ruby>吸<rt>す</rt></ruby>うこと',
+            '<ruby>夜<rt>よる</rt></ruby>10<ruby>時<rt>じ</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>歌<rt>うた</rt></ruby>うこと'
+          ],
+          answer: 1,
+          explanation: 'Membawa anjing diperbolehkan asalkan dipasangi tali/leash (リードをつけて). Merokok, naik sepeda di dalam taman, dan berisik setelah jam 9 malam dilarang.'
+        },
+
+        // Q46: Kupon Diskon Supermarket
+        {
+          id: 46, section: 3, sectionName: '読解',
+          instruction: 'クーポンを見て、質問に答えてください。',
+          passage: `
+            <div class="realia-coupon rounded-xl p-5 max-w-md mx-auto jp-text text-sm sm:text-base shadow-xs">
+              <div class="flex items-center justify-between border-b border-red-200 pb-2 mb-3">
+                <span class="font-extrabold text-red-700 text-base">✂ スーパー「マルエツ」</span>
+                <span class="bg-red-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">10% OFF クーポン</span>
+              </div>
+              <p class="text-center font-extrabold text-2xl text-red-600 mb-2">
+                お<ruby>会計<rt>かいけい</rt></ruby>から 10% <ruby>引<rt>び</rt></ruby>き！
+              </p>
+              <div class="text-xs sm:text-sm text-slate-700 space-y-1 bg-white/90 p-3 rounded-lg border border-red-100">
+                <div><strong><ruby>有効期限<rt>ゆうこうきげん</rt></ruby>：</strong> 5<ruby>月<rt>がつ</rt></ruby>31<ruby>日<rt>にち</rt></ruby>まで</div>
+                <div>※ 2,000<ruby>円<rt>えん</rt></ruby><ruby>以上<rt>いじょう</rt></ruby>お<ruby>買<rt>か</rt></ruby>い<ruby>上<rt>あ</rt></ruby>げの<ruby>場合<rt>ばあい</rt></ruby>に<ruby>使<rt>つか</rt></ruby>えます。</div>
+                <div>※ お<ruby>酒<rt>さけ</rt></ruby>とたばこには<ruby>使<rt>つか</rt></ruby>えません。1<ruby>回<rt>かい</rt></ruby>の<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>で1<ruby>枚<rt>まい</rt></ruby>だけ<ruby>使<rt>つか</rt></ruby>えます。</div>
+              </div>
+            </div>`,
+          question: 'このクーポンが<ruby>使<rt>つか</rt></ruby>えるのはどれですか。',
+          options: [
+            '5<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>か</rt></ruby>に、1,500<ruby>円<rt>えん</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>を<ruby>買<rt>か</rt></ruby>うとき',
+            '5<ruby>月<rt>がつ</rt></ruby>25<ruby>日<rt>にち</rt></ruby>に、2,500<ruby>円<rt>えん</rt></ruby>の<ruby>お米<rt>こめ</rt></ruby>と<ruby>肉<rt>にく</rt></ruby>を<ruby>買<rt>か</rt></ruby>うとき',
+            '5<ruby>月<rt>がつ</rt></ruby>28<ruby>日<rt>にち</rt></ruby>に、3,000<ruby>円<rt>えん</rt></ruby>のビールを<ruby>買<rt>か</rt></ruby>うとき',
+            '6<ruby>月<rt>がつ</rt></ruby>1<ruby>日<rt>ついたち</rt></ruby>に、2,200<ruby>円<rt>えん</rt></ruby>の<ruby>果物<rt>くだもの</rt></ruby>を<ruby>買<rt>か</rt></ruby>うとき'
+          ],
+          answer: 1,
+          explanation: 'Syarat kupon: berlaku sampai 31 Mei, belanja minimal 2.000 yen, dan tidak berlaku untuk alkohol/rokok. Membeli beras & daging 2.500 yen pada 25 Mei memenuhi semua syarat.'
+        },
+
+        // Q47–Q48: Email Undangan Pesta Perpisahan (2 Soal)
+        {
+          id: 47, section: 3, sectionName: '読解',
+          instruction: 'メールを読んで、質問に答えてください。（47番と48番は同じメールです）',
+          passage: REALIA_FAREWELL_EMAIL,
+          question: 'なぜ<ruby>送別会<rt>そうべつかい</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>きますか。',
+          options: [
+            '<ruby>高橋<rt>たかはし</rt></ruby>さんが<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>引<rt>ひ</rt></ruby>っ<ruby>越<rt>こ</rt></ruby>すから',
+            '<ruby>佐藤<rt>さとう</rt></ruby>さんが<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>辞<rt>や</rt></ruby>めるから',
+            '<ruby>佐藤<rt>さとう</rt></ruby>さんが<ruby>大阪<rt>おおさか</rt></ruby>の<ruby>支店<rt>してん</rt></ruby>へ<ruby>転勤<rt>てんきん</rt></ruby>するから',
+            '<ruby>新<rt>あたら</rt></ruby>しい<ruby>社員<rt>しゃいん</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ったから'
+          ],
+          answer: 2,
+          explanation: 'Dalam email tertulis: 「来月大阪の支店へ転勤する佐藤さんの送別会を行います」 (pesta perpisahan karena Sato pindah tugas/mutasi ke cabang Osaka).'
+        },
+        {
+          id: 48, section: 3, sectionName: '読解',
+          instruction: 'メールを読んで、質問に答えてください。（47番と48番は同じメールです）',
+          passage: REALIA_FAREWELL_EMAIL,
+          question: '<ruby>送別会<rt>そうべつかい</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>は、4,000<ruby>円<rt>えん</rt></ruby>をいつ<ruby>払<rt>はら</rt></ruby>いますか。',
+          options: [
+            '3<ruby>月<rt>がつ</rt></ruby>20<ruby>日<rt>か</rt></ruby>までに<ruby>払<rt>はら</rt></ruby>う',
+            '3<ruby>月<rt>がつ</rt></ruby>27<ruby>日<rt>にち</rt></ruby>に<ruby>お店<rt>みせ</rt></ruby>で<ruby>払<rt>はら</rt></ruby>う',
+            '<ruby>来月<rt>らいげつ</rt></ruby><ruby>払<rt>はら</rt></ruby>う',
+            'プレゼント<ruby>代<rt>だい</rt></ruby>だけ<ruby>別<rt>べつ</rt></ruby>に<ruby>払<rt>はら</rt></ruby>う'
+          ],
+          answer: 1,
+          explanation: 'Tertulis: 「会費は当日お店で集めます」 (iuran dikumpulkan di restoran pada hari H, yaitu 27 Maret).'
+        },
+
+        // Q49: Ulasan Kafe
+        {
+          id: 49, section: 3, sectionName: '読解',
+          instruction: 'インターネットの口コミを読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs jp-text text-sm sm:text-base">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
+                <span class="font-bold text-slate-900">☕ カフェ「森のテーブル」の<ruby>口<rt>くち</rt></ruby>コミ</span>
+                <span class="text-amber-500 font-bold text-sm">★★★★☆ 4.0</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">
+                <ruby>駅<rt>えき</rt></ruby>からは<ruby>歩<rt>ある</rt></ruby>いて15<ruby>分<rt>ふん</rt></ruby>くらいかかって<ruby>少<rt>すこ</rt></ruby>し<ruby>遠<rt>とお</rt></ruby>いですが、<ruby>店内<rt>てんない</rt></ruby>はとても<ruby>静<rt>しず</rt></ruby>かで<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>きます。<ruby>特<rt>とく</rt></ruby>にチーズケーキがすごくおいしかったです。Wi-Fiもあるので、<ruby>本<rt>ほん</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んだり<ruby>勉強<rt>べんきょう</rt></ruby>したりするのにぴったりです。ただ、<ruby>週末<rt>しゅうまつ</rt></ruby>は<ruby>混<rt>こ</rt></ruby>んでいることが多いので、<ruby>平日<rt>へいじつ</rt></ruby>に<ruby>行<rt>い</rt></ruby>くのがおすすめです。
+              </p>
+            </div>`,
+          question: 'この<ruby>人<rt>ひと</rt></ruby>はカフェ「森のテーブル」についてどう<ruby>思<rt>おも</rt></ruby>っていますか。',
+          options: [
+            '<ruby>駅<rt>えき</rt></ruby>からとても<ruby>近<rt>ちか</rt></ruby>くて<ruby>便利<rt>べんり</rt></ruby>だ',
+            '<ruby>週末<rt>しゅうまつ</rt></ruby>はすいているのでおすすめだ',
+            '<ruby>静<rt>しず</rt></ruby>かでケーキがおいしく、<ruby>平日<rt>へいじつ</rt></ruby>に<ruby>行<rt>い</rt></ruby>くのがいい',
+            'Wi-Fiがないので<ruby>勉強<rt>べんきょう</rt></ruby>には<ruby>向<rt>む</rt></ruby>いていない'
+          ],
+          answer: 2,
+          explanation: 'Pengulas mengatakan kafe ini tenang, cheesecake-nya enak, ada Wi-Fi, dan disarankan datang pada hari kerja (平日) karena akhir pekan ramai.'
+        },
+
+        // Q50: Blog Kegiatan Relawan
+        {
+          id: 50, section: 3, sectionName: '読解',
+          instruction: 'ブログを読んで、質問に答えてください。',
+          passage: `
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/30 p-5 shadow-xs jp-text text-sm sm:text-base">
+              <div class="flex items-center justify-between border-b border-indigo-200 pb-2 mb-3">
+                <h4 class="font-extrabold text-indigo-950">📝 <ruby>初<rt>はじ</rt></ruby>めてのボランティア<ruby>活動<rt>かつどう</rt></ruby></h4>
+                <span class="text-xs text-slate-500">10<ruby>月<rt>がつ</rt></ruby>12<ruby>日<rt>にち</rt></ruby></span>
+              </div>
+              <p class="mb-2.5 text-slate-800">
+                <ruby>昨日<rt>きのう</rt></ruby>、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>国際交流<rt>こくさいこうりゅう</rt></ruby>イベントでボランティアをしました。<ruby>私<rt>わたし</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>は、<ruby>会場<rt>かいじょう</rt></ruby>の<ruby>入口<rt>いりぐち</rt></ruby>でお<ruby>客<rt>きゃく</rt></ruby>さんにパンフレットを<ruby>配<rt>くば</rt></ruby>ることでした。
+              </p>
+              <p class="text-slate-800">
+                <ruby>最初<rt>さいしょ</rt></ruby>は<ruby>緊張<rt>きんちょう</rt></ruby>していましたが、いろいろな<ruby>国<rt>くに</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>と<ruby>話<rt>はな</rt></ruby>せてとても<ruby>楽<rt>たの</rt></ruby>しかったです。<ruby>次<rt>つぎ</rt></ruby>は、インドネシア<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>る<ruby>係<rt>かかり</rt></ruby>にも<ruby>挑戦<rt>ちょうせん</rt></ruby>してみたいです。
+              </p>
+            </div>`,
+          question: 'この<ruby>人<rt>ひと</rt></ruby>が<ruby>昨日<rt>きのう</rt></ruby>したボランティアの<ruby>仕事<rt>しごと</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。',
+          options: [
+            'インドネシア<ruby>料理<rt>りょうり</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ること',
+            '<ruby>会場<rt>かいじょう</rt></ruby>の<ruby>掃除<rt>そうじ</rt></ruby>をすること',
+            '<ruby>入口<rt>いりぐち</rt></ruby>でパンフレットを<ruby>配<rt>くば</rt></ruby>ること',
+            'ステージで<ruby>歌<rt>うた</rt></ruby>を<ruby>歌<rt>うた</rt></ruby>うこと'
+          ],
+          answer: 2,
+          explanation: 'Tugas yang dilakukan kemarin adalah membagikan pamflet di pintu masuk (会場の入口でお客さんにパンフレットを配ること). Memasak masakan Indonesia adalah hal yang ingin dicoba lain kali (次は).'
+        }
+      ];
+
+      /* =====================================================================
+         4. STATE & STORAGE CONSTANTS
+         ===================================================================== */
+      const STORAGE_SESSION = 'jft_a22_session_v4';
+      const STORAGE_GAS_URL = 'jft_a22_gas_url_v4';
+      const IDB_NAME = 'JFT_A22_NanoBanana_DB_v4';
+      const IDB_STORE = 'images';
+      const ADMIN_PIN = '1234';
+      const EXAM_DURATION_MS = 60 * 60 * 1000; // 60 minutes
+
+      const imageCache = { ...EMBEDDED_IMAGES }; // Runtime memory cache
+      const imageGenerating = {}; // { [id]: Promise }
+
+      let state = {
+        active: false,
+        submitted: false,
+        student: { name: '', className: '', studentId: '' },
+        startTime: 0,
+        endTime: 0,
+        currentIndex: 0,
+        answers: {}, // { [questionId]: optionIndex }
+        flags: {},   // { [questionId]: true }
+        strikes: 0,
+        lastStrikeAt: 0,
+        result: null
+      };
+
+      let timerInterval = null;
+
+      /* =====================================================================
+         5. DOM ELEMENTS
+         ===================================================================== */
+      const el = {
+        viewStart: document.getElementById('view-start'),
+        viewExam: document.getElementById('view-exam'),
+        viewResult: document.getElementById('view-result'),
+        toastContainer: document.getElementById('toast-container'),
+        modalOverlay: document.getElementById('modal-overlay'),
+        modalTitle: document.getElementById('modal-title'),
+        modalBody: document.getElementById('modal-body'),
+        modalActions: document.getElementById('modal-actions'),
+
+        // Start
+        btnOpenAdmin: document.getElementById('btn-open-admin'),
+        resumeBanner: document.getElementById('resume-banner'),
+        resumeInfo: document.getElementById('resume-info'),
+        btnResumeExam: document.getElementById('btn-resume-exam'),
+        btnDiscardSession: document.getElementById('btn-discard-session'),
+        studentForm: document.getElementById('student-form'),
+        inputName: document.getElementById('input-name'),
+        inputClass: document.getElementById('input-class'),
+        inputId: document.getElementById('input-id'),
+
+        // Exam
+        examStudentName: document.getElementById('exam-student-name'),
+        examStudentMeta: document.getElementById('exam-student-meta'),
+        strikeCountText: document.getElementById('strike-count-text'),
+        timerBox: document.getElementById('timer-box'),
+        timerDisplay: document.getElementById('timer-display'),
+        btnFinishTop: document.getElementById('btn-finish-top'),
+        btnFinishSide: document.getElementById('btn-finish-side'),
+        sectionTabs: document.querySelectorAll('.section-tab'),
+        qNumberBadge: document.getElementById('q-number-badge'),
+        qSectionLabel: document.getElementById('q-section-label'),
+        qFlagIndicator: document.getElementById('q-flag-indicator'),
+        qInstruction: document.getElementById('q-instruction'),
+        qImageContainer: document.getElementById('q-image-container'),
+        qPassageContainer: document.getElementById('q-passage-container'),
+        qText: document.getElementById('q-text'),
+        qOptions: document.getElementById('q-options'),
+        btnPrev: document.getElementById('btn-prev'),
+        btnFlag: document.getElementById('btn-flag'),
+        btnNext: document.getElementById('btn-next'),
+        navProgressText: document.getElementById('nav-progress-text'),
+        navGrid: document.getElementById('nav-grid'),
+
+        // Result
+        resBanner: document.getElementById('res-banner'),
+        resName: document.getElementById('res-name'),
+        resMeta: document.getElementById('res-meta'),
+        resStatusBadge: document.getElementById('res-status-badge'),
+        resTotalScore: document.getElementById('res-total-score'),
+        resCorrectSummary: document.getElementById('res-correct-summary'),
+        resS1Score: document.getElementById('res-s1-score'),
+        resS1Bar: document.getElementById('res-s1-bar'),
+        resS1Detail: document.getElementById('res-s1-detail'),
+        resS2Score: document.getElementById('res-s2-score'),
+        resS2Bar: document.getElementById('res-s2-bar'),
+        resS2Detail: document.getElementById('res-s2-detail'),
+        resS3Score: document.getElementById('res-s3-score'),
+        resS3Bar: document.getElementById('res-s3-bar'),
+        resS3Detail: document.getElementById('res-s3-detail'),
+        resDuration: document.getElementById('res-duration'),
+        resStrikes: document.getElementById('res-strikes'),
+        resSyncStatus: document.getElementById('res-sync-status'),
+        btnPrintCert: document.getElementById('btn-print-cert'),
+        btnDownloadCsv: document.getElementById('btn-download-csv'),
+        btnRestartHome: document.getElementById('btn-restart-home'),
+        reviewFilters: document.getElementById('review-filters'),
+        reviewList: document.getElementById('review-list')
+      };
+
+      /* =====================================================================
+         6. UTILITIES (TOAST, MODAL, SESSION, INDEXEDDB & NANO BANANA API)
+         ===================================================================== */
+      function showToast(msg, type = 'info') {
+        const colors = {
+          info: 'bg-slate-800 text-white border-slate-700',
+          success: 'bg-emerald-700 text-white border-emerald-600',
+          warning: 'bg-amber-600 text-white border-amber-500',
+          error: 'bg-red-700 text-white border-red-600'
+        };
+        const div = document.createElement('div');
+        div.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+        div.textContent = msg;
+        el.toastContainer.appendChild(div);
+        setTimeout(() => {
+          div.style.opacity = '0';
+          setTimeout(() => div.remove(), 300);
+        }, 3800);
+      }
+
+      function openModal(title, bodyHtml, actions = []) {
+        el.modalTitle.textContent = title;
+        el.modalBody.innerHTML = bodyHtml;
+        el.modalActions.innerHTML = '';
+        actions.forEach(act => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = act.label;
+          btn.className = act.className || 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition';
+          btn.addEventListener('click', act.onClick);
+          el.modalActions.appendChild(btn);
+        });
+        el.modalOverlay.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        el.modalOverlay.classList.add('hidden');
+      }
+
+      function formatTime(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const m = Math.floor(totalSec / 60);
+        const s = totalSec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function saveSession() {
+        try {
+          localStorage.setItem(STORAGE_SESSION, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SESSION);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      /* -------------------- IndexedDB Image Cache -------------------- */
+      function openImageDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('IndexedDB tidak didukung'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbLoadAllImages() {
+        try {
+          const db = await openImageDB();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const store = tx.objectStore(IDB_STORE);
+            const result = {};
+            const req = store.openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                result[String(cursor.key)] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve(result);
+              }
+            };
+            req.onerror = () => resolve({});
+          });
+        } catch (e) {
+          return {};
+        }
+      }
+
+      async function idbSaveImage(imageId, dataUrl) {
+        imageCache[String(imageId)] = dataUrl;
+        try {
+          const db = await openImageDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(dataUrl, String(imageId));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      async function idbDeleteImage(imageId) {
+        delete imageCache[String(imageId)];
+        try {
+          const db = await openImageDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(String(imageId));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (e) {}
+      }
+
+      /* -------------------- Image Compression & Local Check -------------------- */
+      function compressDataUrl(srcUrl, maxWidth = 880, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = srcUrl;
+        });
+      }
+
+      function checkLocalImageFile(imageId) {
+        const candidates = [`./images/q${imageId}.jpg`, `./images/q${imageId}.png`, `./images/q${imageId}.jpeg`];
+        return new Promise((resolve) => {
+          let idx = 0;
+          const tryNext = () => {
+            if (idx >= candidates.length) return resolve(null);
+            const img = new Image();
+            img.onload = () => resolve(candidates[idx]);
+            img.onerror = () => { idx++; tryNext(); };
+            img.src = candidates[idx];
+          };
+          tryNext();
+        });
+      }
+
+      /* -------------------- Nano Banana (Gemini 3.1 Flash Image) -------------------- */
+      async function fetchWithBackoff(url, options, maxRetries = 3) {
+        let delay = 1000;
+        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+          try {
+            const res = await fetch(url, options);
+            if (res.ok) return res;
+            if (res.status !== 429 && res.status < 500) {
+              throw new Error(`HTTP ${res.status}`);
+            }
+          } catch (err) {
+            if (attempt === maxRetries) throw err;
+          }
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+        throw new Error('Gagal menghubungi server Nano Banana');
+      }
+
+      async function generateNanoBananaImage(imageId, force = false) {
+        const key = String(imageId);
+        if (!force && imageCache[key]) return imageCache[key];
+        if (imageGenerating[key]) return imageGenerating[key];
+
+        const meta = Q_IMAGE_META[imageId];
+        if (!meta) return null;
+
+        const task = (async () => {
+          const apiKey = ""; // Otomatis diisi oleh lingkungan runtime
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ role: 'user', parts: [{ text: meta.prompt }] }],
+            generationConfig: {
+              responseModalities: ['IMAGE'],
+              imageConfig: { aspectRatio: '4:3' }
+            }
+          };
+
+          const response = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          const result = await response.json();
+          const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (!part || !part.inlineData?.data) {
+            throw new Error('Respons gambar Nano Banana kosong');
+          }
+
+          const rawUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+          const compressedUrl = await compressDataUrl(rawUrl, 880, 0.82);
+          await idbSaveImage(imageId, compressedUrl);
+          return compressedUrl;
+        })();
+
+        imageGenerating[key] = task;
+        try {
+          return await task;
+        } finally {
+          delete imageGenerating[key];
+        }
+      }
+
+      async function resolveQuestionImage(imageId) {
+        const key = String(imageId);
+        // Prioritas 1: EMBEDDED_IMAGES / IndexedDB memory cache
+        if (imageCache[key]) return imageCache[key];
+        // Prioritas 2: File lokal ./images/qX.jpg (jika di-host dengan folder images)
+        const localUrl = await checkLocalImageFile(imageId);
+        if (localUrl) {
+          imageCache[key] = localUrl;
+          return localUrl;
+        }
+        // Prioritas 3: Generate otomatis via Nano Banana (Gemini API)
+        return await generateNanoBananaImage(imageId, false);
+      }
+
+      async function preloadAllNanoBananaImages() {
+        for (let i = 1; i <= 5; i++) {
+          try {
+            await resolveQuestionImage(i);
+            if (state.active && QUESTIONS[state.currentIndex]?.imageId === i) {
+              renderQuestionImage(el.qImageContainer, i);
+            }
+          } catch (e) {}
+        }
+      }
+
+      function renderQuestionImage(container, imageId) {
+        const key = String(imageId);
+        const meta = Q_IMAGE_META[imageId] || { icon: '🖼️', caption: '' };
+        container.classList.remove('hidden');
+
+        if (imageCache[key]) {
+          container.innerHTML = `
+            <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-2 flex flex-col items-center">
+              <img src="${imageCache[key]}" alt="Ilustrasi Soal ${imageId}"
+                class="w-full max-h-72 object-contain rounded-lg" />
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="rounded-xl border-2 border-dashed border-blue-200 bg-blue-50/60 p-8 flex flex-col items-center justify-center text-center min-h-[220px]">
+            <div class="w-10 h-10 border-4 border-blue-200 border-t-[#0f294a] rounded-full animate-spin mb-3"></div>
+            <div class="text-sm font-bold text-[#0f294a]">Memuat ilustrasi HD Nano Banana...</div>
+            <div class="text-xs text-slate-500 mt-1">Soal ${imageId}: ${meta.caption}</div>
+          </div>`;
+
+        resolveQuestionImage(imageId)
+          .then((url) => {
+            if (QUESTIONS[state.currentIndex]?.imageId !== imageId) return;
+            if (url) {
+              container.innerHTML = `
+                <div class="relative rounded-xl border border-slate-200 bg-slate-50 p-2 flex flex-col items-center">
+                  <img src="${url}" alt="Ilustrasi Soal ${imageId}"
+                    class="w-full max-h-72 object-contain rounded-lg" />
+                </div>`;
+            }
+          })
+          .catch(() => {
+            if (QUESTIONS[state.currentIndex]?.imageId !== imageId) return;
+            container.innerHTML = `
+              <div class="rounded-xl border-2 border-amber-200 bg-amber-50 p-6 flex flex-col items-center justify-center text-center min-h-[210px]">
+                <div class="text-4xl mb-2">${meta.icon}</div>
+                <div class="text-sm font-bold text-slate-800">${meta.caption}</div>
+                <p class="text-xs text-slate-500 mt-1 mb-3">Gagal memuat gambar otomatis. Klik tombol di bawah untuk mencoba ulang.</p>
+                <button type="button" id="btn-retry-img-${imageId}" class="px-3.5 py-2 rounded-lg bg-[#0f294a] hover:bg-blue-900 text-white text-xs font-bold transition">
+                  ✨ Generate Ulang Nano Banana
+                </button>
+              </div>`;
+            const retryBtn = document.getElementById(`btn-retry-img-${imageId}`);
+            if (retryBtn) {
+              retryBtn.addEventListener('click', () => {
+                delete imageCache[key];
+                renderQuestionImage(container, imageId);
+              });
+            }
+          });
+      }
+
+      /* =====================================================================
+         7. VIEW SWITCHING & EXAM RENDERING
+         ===================================================================== */
+      function showView(name) {
+        el.viewStart.classList.toggle('hidden', name !== 'start');
+        el.viewExam.classList.toggle('hidden', name !== 'exam');
+        el.viewResult.classList.toggle('hidden', name !== 'result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderNavigator() {
+        const answeredCount = Object.keys(state.answers).length;
+        el.navProgressText.textContent = `${answeredCount} / 50 Dijawab`;
+
+        el.navGrid.innerHTML = '';
+        QUESTIONS.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = q.id;
+
+          const isCurrent = idx === state.currentIndex;
+          const isAnswered = state.answers[q.id] !== undefined;
+          const isFlagged = Boolean(state.flags[q.id]);
+
+          let cls = 'h-9 rounded-lg text-xs font-bold transition border flex items-center justify-center ';
+          if (isCurrent) {
+            cls += 'bg-[#0f294a] text-white border-[#0f294a] ring-2 ring-blue-300';
+          } else if (isFlagged) {
+            cls += 'bg-amber-400 text-amber-950 border-amber-500 hover:bg-amber-300';
+          } else if (isAnswered) {
+            cls += 'bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600';
+          } else {
+            cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+          }
+
+          btn.className = cls;
+          btn.addEventListener('click', () => {
+            state.currentIndex = idx;
+            saveSession();
+            renderQuestion();
+          });
+          el.navGrid.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.currentIndex];
+        el.qNumberBadge.textContent = `Soal ${q.id} / 50`;
+        el.qSectionLabel.textContent = `${q.section}. ${q.sectionName}`;
+        el.qInstruction.textContent = q.instruction;
+
+        // Flag indicator
+        const isFlagged = Boolean(state.flags[q.id]);
+        el.qFlagIndicator.classList.toggle('hidden', !isFlagged);
+        el.btnFlag.textContent = isFlagged ? '★ Hapus Ragu-ragu' : '☆ Ragu-ragu';
+
+        // Section tabs highlight
+        el.sectionTabs.forEach(tab => {
+          const sec = Number(tab.dataset.sectionTab);
+          if (sec === q.section) {
+            tab.className = 'section-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap bg-white text-[#0f294a] shadow-xs transition';
+          } else {
+            tab.className = 'section-tab px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap text-blue-100 hover:bg-blue-900/60 transition';
+          }
+        });
+
+        // Image (Q1–Q5)
+        if (q.imageId) {
+          renderQuestionImage(el.qImageContainer, q.imageId);
+        } else {
+          el.qImageContainer.classList.add('hidden');
+          el.qImageContainer.innerHTML = '';
+        }
+
+        // Passage / Realia (Q36–Q50)
+        if (q.passage) {
+          el.qPassageContainer.classList.remove('hidden');
+          el.qPassageContainer.innerHTML = q.passage;
+        } else {
+          el.qPassageContainer.classList.add('hidden');
+          el.qPassageContainer.innerHTML = '';
+        }
+
+        // Question text
+        el.qText.innerHTML = q.question;
+
+        // Options
+        el.qOptions.innerHTML = '';
+        const selected = state.answers[q.id];
+        q.options.forEach((optHtml, idx) => {
+          const isSelected = selected === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3.5 jp-text text-base sm:text-lg ${
+            isSelected
+              ? 'border-[#0f294a] bg-blue-50/80 text-[#0f294a] font-semibold shadow-xs'
+              : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50 text-slate-800'
+          }`;
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-extrabold shrink-0 ${
+              isSelected ? 'bg-[#0f294a] text-white' : 'bg-slate-100 text-slate-600'
+            }">${idx + 1}</span>
+            <span class="flex-1">${optHtml}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.answers[q.id] = idx;
+            saveSession();
+            renderQuestion();
+          });
+          el.qOptions.appendChild(btn);
+        });
+
+        // Prev / Next buttons
+        el.btnPrev.disabled = state.currentIndex === 0;
+        el.btnNext.textContent = state.currentIndex === QUESTIONS.length - 1 ? 'Kumpulkan Ujian ✓' : 'Berikutnya →';
+
+        renderNavigator();
+      }
+
+      /* =====================================================================
+         8. TIMER & ANTI-CHEAT (3-STRIKE WITH DEBOUNCE)
+         ===================================================================== */
+      function startTimer() {
+        stopTimer();
+        const tick = () => {
+          const remaining = state.endTime - Date.now();
+          el.timerDisplay.textContent = formatTime(remaining);
+          if (remaining <= 5 * 60 * 1000) {
+            el.timerBox.classList.add('bg-red-700', 'border-red-400', 'animate-pulse');
+            el.timerBox.classList.remove('bg-blue-950', 'border-blue-500/60');
+          }
+          if (remaining <= 0) {
+            stopTimer();
+            showToast('Waktu habis! Ujian dikumpulkan otomatis.', 'warning');
+            submitExam('Waktu Habis');
+          }
+        };
+        tick();
+        timerInterval = setInterval(tick, 1000);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function handleViolation() {
+        if (!state.active || state.submitted) return;
+        const now = Date.now();
+        if (now - state.lastStrikeAt < 2500) return; // debounce 2.5s
+        state.lastStrikeAt = now;
+        state.strikes += 1;
+        el.strikeCountText.textContent = `${state.strikes}/3`;
+        saveSession();
+
+        if (state.strikes >= 3) {
+          showToast('Pelanggaran ke-3 terdeteksi! Ujian dikumpulkan otomatis.', 'error');
+          submitExam('Auto-Submit (3 Pelanggaran Anti-Cheat)');
+        } else {
+          openModal(
+            `⚠ Peringatan Anti-Cheat (${state.strikes}/3)`,
+            `<p class="text-slate-700 leading-relaxed">Sistem mendeteksi Anda meninggalkan halaman ujian. Mohon tetap berada di halaman ini. Pada pelanggaran ke-3, ujian akan <strong>otomatis dikumpulkan</strong>.</p>`,
+            [{ label: 'Saya Mengerti', className: 'px-4 py-2 rounded-xl bg-[#0f294a] text-white font-bold text-sm', onClick: closeModal }]
+          );
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) handleViolation();
+      });
+      window.addEventListener('blur', () => {
+        handleViolation();
+      });
+
+      /* =====================================================================
+         9. SUBMIT, SCORING, REVIEW, CSV, APPS SCRIPT & CERTIFICATE
+         ===================================================================== */
+      function confirmSubmitModal() {
+        const answered = Object.keys(state.answers).length;
+        const unanswered = QUESTIONS.length - answered;
+        openModal(
+          'Kumpulkan Ujian Sekarang?',
+          `<div class="space-y-2">
+            <p>Anda telah menjawab <strong>${answered} dari 50 soal</strong>.</p>
+            ${unanswered > 0 ? `<p class="text-amber-700 bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs font-semibold">⚠ Masih ada ${unanswered} soal yang belum dijawab.</p>` : '<p class="text-emerald-700 text-xs font-semibold">✓ Semua soal sudah dijawab.</p>'}
+            <p class="text-xs text-slate-500">Setelah dikumpulkan, jawaban tidak dapat diubah lagi.</p>
+          </div>`,
+          [
+            { label: 'Batal', onClick: closeModal },
+            {
+              label: 'Ya, Kumpulkan',
+              className: 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm',
+              onClick: () => {
+                closeModal();
+                submitExam('Selesai Normal');
+              }
+            }
+          ]
+        );
+      }
+
+      async function sendToGoogleSheets(resObj) {
+        const gasUrl = (localStorage.getItem(STORAGE_GAS_URL) || '').trim();
+        if (!gasUrl) {
+          el.resSyncStatus.textContent = 'Status Server: Lokal (Google Sheets belum diatur)';
+          return;
+        }
+        el.resSyncStatus.textContent = 'Status Server: Mengirim ke Google Sheets...';
+        try {
+          await fetch(gasUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(resObj)
+          });
+          el.resSyncStatus.textContent = 'Status Server: ✓ Terkirim ke Google Sheets';
+          el.resSyncStatus.className = 'text-emerald-700 font-semibold';
+        } catch (err) {
+          el.resSyncStatus.textContent = 'Status Server: Gagal mengirim (tersimpan lokal)';
+          el.resSyncStatus.className = 'text-red-600 font-semibold';
+        }
+      }
+
+      function submitExam(reason) {
+        stopTimer();
+        state.active = false;
+        state.submitted = true;
+
+        let s1c = 0, s2c = 0, s3c = 0;
+        QUESTIONS.forEach(q => {
+          const isRight = state.answers[q.id] === q.answer;
+          if (isRight) {
+            if (q.section === 1) s1c++;
+            else if (q.section === 2) s2c++;
+            else s3c++;
+          }
+        });
+
+        const totalCorrect = s1c + s2c + s3c;
+        const totalScore = totalCorrect * 5; // 50 * 5 = 250 max
+        const passed = totalScore >= 200;
+        const durationMs = Math.max(1000, Date.now() - state.startTime);
+        const durationMin = Math.max(1, Math.round(durationMs / 60000));
+        const dateStr = new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+
+        state.result = {
+          name: state.student.name,
+          className: state.student.className || '-',
+          studentId: state.student.studentId || '-',
+          date: dateStr,
+          durationText: `${durationMin} menit`,
+          s1Correct: s1c, s1Score: s1c * 5,
+          s2Correct: s2c, s2Score: s2c * 5,
+          s3Correct: s3c, s3Score: s3c * 5,
+          totalCorrect,
+          totalScore,
+          passed,
+          strikes: state.strikes,
+          reason
+        };
+
+        saveSession();
+        renderResult();
+        showView('result');
+        sendToGoogleSheets(state.result);
+      }
+
+      function renderResult() {
+        const r = state.result;
+        el.resName.textContent = r.name;
+        el.resMeta.textContent = `${r.className} • No. Peserta: ${r.studentId} • ${r.date}`;
+        el.resTotalScore.textContent = r.totalScore;
+        el.resCorrectSummary.textContent = `${r.totalCorrect} dari 50 soal benar`;
+
+        if (r.passed) {
+          el.resBanner.className = 'p-6 sm:p-8 text-white bg-gradient-to-r from-emerald-700 to-teal-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          el.resStatusBadge.textContent = 'LULUS (合格)';
+          el.resStatusBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide bg-white text-emerald-700 shadow-sm mb-2';
+        } else {
+          el.resBanner.className = 'p-6 sm:p-8 text-white bg-gradient-to-r from-rose-700 to-red-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+          el.resStatusBadge.textContent = 'BELUM LULUS (不合格)';
+          el.resStatusBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wide bg-white text-rose-700 shadow-sm mb-2';
+        }
+
+        const p1 = Math.round((r.s1Correct / 20) * 100);
+        const p2 = Math.round((r.s2Correct / 15) * 100);
+        const p3 = Math.round((r.s3Correct / 15) * 100);
+
+        el.resS1Score.textContent = `${r.s1Score} / 100`;
+        el.resS1Bar.style.width = `${p1}%`;
+        el.resS1Detail.textContent = `${r.s1Correct}/20 benar (${p1}%)`;
+
+        el.resS2Score.textContent = `${r.s2Score} / 75`;
+        el.resS2Bar.style.width = `${p2}%`;
+        el.resS2Detail.textContent = `${r.s2Correct}/15 benar (${p2}%)`;
+
+        el.resS3Score.textContent = `${r.s3Score} / 75`;
+        el.resS3Bar.style.width = `${p3}%`;
+        el.resS3Detail.textContent = `${r.s3Correct}/15 benar (${p3}%)`;
+
+        el.resDuration.textContent = r.durationText;
+        el.resStrikes.textContent = r.strikes;
+
+        // Populate A4 Certificate
+        document.getElementById('cert-name').textContent = r.name;
+        document.getElementById('cert-class').textContent = r.className;
+        document.getElementById('cert-id').textContent = r.studentId;
+        document.getElementById('cert-date').textContent = r.date;
+        document.getElementById('cert-duration').textContent = r.durationText;
+        document.getElementById('cert-score').textContent = r.totalScore;
+        const certStatus = document.getElementById('cert-status');
+        certStatus.textContent = r.passed ? 'LULUS (合格)' : 'BELUM LULUS (不合格)';
+        certStatus.style.color = r.passed ? '#059669' : '#be123c';
+        certStatus.style.borderColor = r.passed ? '#059669' : '#be123c';
+        document.getElementById('cert-s1-c').textContent = `${r.s1Correct} / 20`;
+        document.getElementById('cert-s1-s').textContent = `${r.s1Score} / 100`;
+        document.getElementById('cert-s2-c').textContent = `${r.s2Correct} / 15`;
+        document.getElementById('cert-s2-s').textContent = `${r.s2Score} / 75`;
+        document.getElementById('cert-s3-c').textContent = `${r.s3Correct} / 15`;
+        document.getElementById('cert-s3-s').textContent = `${r.s3Score} / 75`;
+        document.getElementById('cert-sign-student').textContent = r.name;
+        document.getElementById('cert-strikes').textContent = r.strikes;
+
+        renderReviewList('all');
+      }
+
+      function renderReviewList(filter) {
+        el.reviewList.innerHTML = '';
+        QUESTIONS.forEach(q => {
+          const userAns = state.answers[q.id];
+          const isCorrect = userAns === q.answer;
+          if (filter === 'wrong' && isCorrect) return;
+          if (filter === 'correct' && !isCorrect) return;
+
+          const card = document.createElement('div');
+          card.className = `rounded-xl border p-4 sm:p-5 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'}`;
+
+          const imgHtml = q.imageId && imageCache[String(q.imageId)]
+            ? `<div class="mb-3"><img src="${imageCache[String(q.imageId)]}" class="max-h-44 rounded-lg border border-slate-200 bg-white p-1" /></div>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-slate-800 text-white">Soal ${q.id} • ${q.sectionName}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isCorrect ? '✓ Benar (+5)' : (userAns === undefined ? '✗ Tidak Dijawab (0)' : '✗ Salah (0)')}
+              </span>
+            </div>
+            ${imgHtml}
+            <div class="jp-text text-sm sm:text-base font-medium text-slate-900 mb-3">${q.question}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+              <div class="p-2.5 rounded-lg bg-white border border-slate-200">
+                <span class="text-slate-500">Jawaban Anda:</span>
+                <div class="jp-text font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                  ${userAns !== undefined ? `${userAns + 1}. ${q.options[userAns]}` : '-'}
+                </div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-emerald-200">
+                <span class="text-slate-500">Kunci Jawaban:</span>
+                <div class="jp-text font-bold text-emerald-700">${q.answer + 1}. ${q.options[q.answer]}</div>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 bg-white/90 p-3 rounded-lg border border-slate-200">
+              <strong>Pembahasan:</strong> ${q.explanation}
+            </div>
+          `;
+          el.reviewList.appendChild(card);
+        });
+
+        if (!el.reviewList.children.length) {
+          el.reviewList.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Tidak ada soal untuk filter ini.</div>';
+        }
+      }
+
+      function downloadCSV() {
+        const r = state.result;
+        if (!r) return;
+        const rows = [
+          ['Nama', 'Kelas/LPK', 'No Peserta', 'Tanggal', 'Durasi', 'Moji-Goi', 'Kaiwa', 'Dokkai', 'Total Skor', 'Status', 'Pelanggaran'],
+          [r.name, r.className, r.studentId, r.date, r.durationText, `${r.s1Score}/100`, `${r.s2Score}/75`, `${r.s3Score}/75`, `${r.totalScore}/250`, r.passed ? 'LULUS' : 'BELUM LULUS', r.strikes]
+        ];
+        const csv = rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Hasil_JFT_A22_${r.name.replace(/\s+/g, '_')}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      /* =====================================================================
+         10. ADMIN PANEL (PIN 1234, APPS SCRIPT, NANO BANANA & STANDALONE EXPORT)
+         ===================================================================== */
+      function compressImageFile(file, maxWidth = 880, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = e => compressDataUrl(e.target.result, maxWidth, quality).then(resolve).catch(reject);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function exportStandaloneHtml() {
+        const embeddedPayload = {};
+        let count = 0;
+        for (let i = 1; i <= 5; i++) {
+          const src = imageCache[String(i)];
+          if (src && src.startsWith('data:image/')) {
+            embeddedPayload[String(i)] = src;
+            count++;
+          }
+        }
+
+        if (count === 0) {
+          showToast('Belum ada gambar Nano Banana yang tersimpan. Klik "✨ Generate Semua" terlebih dahulu.', 'warning');
+          return;
+        }
+
+        const clone = document.documentElement.cloneNode(true);
+        const setHidden = (id, hidden) => {
+          const node = clone.querySelector(`#${id}`);
+          if (node) node.classList.toggle('hidden', hidden);
+        };
+        setHidden('view-start', false);
+        setHidden('view-exam', true);
+        setHidden('view-result', true);
+        setHidden('modal-overlay', true);
+        setHidden('resume-banner', true);
+        const toastNode = clone.querySelector('#toast-container');
+        if (toastNode) toastNode.innerHTML = '';
+
+        let htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const markerRegex = /const EMBEDDED_IMAGES = .*?\/\/ __EMBEDDED_IMAGES_MARKER__/;
+        const replacement = `const EMBEDDED_IMAGES = ${JSON.stringify(embeddedPayload)}; // __EMBEDDED_IMAGES_MARKER__`;
+
+        if (!markerRegex.test(htmlStr)) {
+          showToast('Gagal menanamkan gambar ke file HTML.', 'error');
+          return;
+        }
+
+        htmlStr = htmlStr.replace(markerRegex, replacement);
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Berhasil mengunduh index.html mandiri (${count}/5 gambar Nano Banana tertanam)!`, 'success');
+      }
+
+      function openAdminPinModal() {
+        openModal(
+          '🔐 Login Mode Admin',
+          `<div class="space-y-3">
+            <p class="text-xs text-slate-600">Masukkan PIN Admin untuk mengakses konfigurasi Google Sheets, Nano Banana HD, & Ekspor GitHub Pages.</p>
+            <input id="admin-pin-input" type="password" placeholder="Masukkan PIN (default: 1234)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] outline-none text-sm" />
+          </div>`,
+          [
+            { label: 'Batal', onClick: closeModal },
+            {
+              label: 'Masuk',
+              className: 'px-4 py-2 rounded-xl bg-[#0f294a] text-white font-bold text-sm',
+              onClick: () => {
+                const pin = document.getElementById('admin-pin-input').value.trim();
+                if (pin === ADMIN_PIN) {
+                  openAdminDashboard();
+                } else {
+                  showToast('PIN Admin salah!', 'error');
+                }
+              }
+            }
+          ]
+        );
+      }
+
+      function openAdminDashboard() {
+        const currentGas = localStorage.getItem(STORAGE_GAS_URL) || '';
+
+        let imgRows = '';
+        for (let i = 1; i <= 5; i++) {
+          const meta = Q_IMAGE_META[i];
+          const src = imageCache[String(i)];
+          const isBusy = Boolean(imageGenerating[String(i)]);
+          imgRows += `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${src
+                  ? `<img src="${src}" class="w-12 h-12 rounded-lg object-cover border border-slate-300 shrink-0" />`
+                  : `<div class="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-lg shrink-0">${isBusy ? '⏳' : meta.icon}</div>`
+                }
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-800 truncate">Q${i}: ${meta.label}</div>
+                  <div class="text-[11px] text-slate-500">${isBusy ? 'Sedang generate Nano Banana...' : (src ? '✓ Gambar HD siap' : 'Belum di-generate')}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-regen="${i}" class="admin-regen-img px-2 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-[#0f294a] text-[11px] font-bold">
+                  ✨ Ulang
+                </button>
+                <label class="cursor-pointer px-2 py-1.5 rounded-lg bg-[#0f294a] hover:bg-blue-900 text-white text-[11px] font-semibold">
+                  Unggah
+                  <input type="file" accept="image/*" data-qimg="${i}" class="hidden admin-img-input" />
+                </label>
+                ${src ? `<button type="button" data-delimg="${i}" class="admin-del-img px-2 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-[11px] font-semibold">Hapus</button>` : ''}
+              </div>
+            </div>`;
+        }
+
+        openModal(
+          '⚙ Panel Admin CBT JFT-Basic A2.2',
+          `<div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">URL Google Apps Script Web App (Opsional)</label>
+              <input id="admin-gas-input" type="url" value="${currentGas}" placeholder="https://script.google.com/macros/s/.../exec"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:border-[#0f294a]" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="text-xs font-bold text-slate-700">Manajer Gambar HD Nano Banana (Q1–Q5)</div>
+                <button id="admin-gen-all" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition">
+                  ✨ Generate Semua
+                </button>
+              </div>
+              <div class="space-y-2">${imgRows}</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <div class="text-xs font-bold text-emerald-900">🚀 Siap Upload ke GitHub Pages / Netlify Drop</div>
+              <p class="text-[11px] text-emerald-800">
+                Tanamkan langsung 5 gambar HD Nano Banana ke dalam satu file <code>index.html</code> agar tampil instan saat dibuka orang lain tanpa API key atau folder tambahan.
+              </p>
+              <button id="admin-export-standalone" type="button" class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+                📦 Unduh index.html Mandiri (Siap Upload GitHub)
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs text-slate-600">Hapus sesi ujian yang tersimpan:</span>
+              <button id="admin-reset-session" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold">
+                Reset Sesi Lokal
+              </button>
+            </div>
+          </div>`,
+          [
+            { label: 'Tutup', onClick: closeModal },
+            {
+              label: 'Simpan Pengaturan',
+              className: 'px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-blue-900 text-white font-bold text-sm',
+              onClick: () => {
+                const urlVal = document.getElementById('admin-gas-input').value.trim();
+                localStorage.setItem(STORAGE_GAS_URL, urlVal);
+                showToast('Pengaturan Admin disimpan.', 'success');
+                closeModal();
+              }
+            }
+          ]
+        );
+
+        document.getElementById('admin-gen-all').addEventListener('click', async () => {
+          showToast('Memulai generate 5 gambar HD Nano Banana...', 'info');
+          for (let i = 1; i <= 5; i++) {
+            try {
+              await generateNanoBananaImage(i, true);
+              openAdminDashboard();
+            } catch (err) {
+              showToast(`Gagal generate Q${i}.`, 'error');
+            }
+          }
+          showToast('Selesai generate gambar Nano Banana!', 'success');
+        });
+
+        document.querySelectorAll('.admin-regen-img').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const qNum = Number(btn.dataset.regen);
+            showToast(`Generate ulang Q${qNum} dengan Nano Banana...`, 'info');
+            try {
+              await generateNanoBananaImage(qNum, true);
+              showToast(`Gambar HD Q${qNum} berhasil diperbarui!`, 'success');
+              openAdminDashboard();
+            } catch (err) {
+              showToast(`Gagal generate Q${qNum}.`, 'error');
+            }
+          });
+        });
+
+        document.querySelectorAll('.admin-img-input').forEach(input => {
+          input.addEventListener('change', async e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const qNum = Number(e.target.dataset.qimg);
+            try {
+              const dataUrl = await compressImageFile(file);
+              await idbSaveImage(qNum, dataUrl);
+              showToast(`Gambar HD Q${qNum} berhasil disimpan!`, 'success');
+              openAdminDashboard();
+            } catch (err) {
+              showToast('Gagal memproses gambar.', 'error');
+            }
+          });
+        });
+
+        document.querySelectorAll('.admin-del-img').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const qNum = Number(btn.dataset.delimg);
+            await idbDeleteImage(qNum);
+            showToast(`Gambar Q${qNum} dihapus dari cache.`, 'info');
+            openAdminDashboard();
+          });
+        });
+
+        document.getElementById('admin-export-standalone').addEventListener('click', exportStandaloneHtml);
+
+        document.getElementById('admin-reset-session').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_SESSION);
+          el.resumeBanner.classList.add('hidden');
+          showToast('Sesi ujian lokal berhasil direset.', 'success');
+        });
+      }
+
+      /* =====================================================================
+         11. EVENT LISTENERS & INITIALIZATION
+         ===================================================================== */
+      el.btnOpenAdmin.addEventListener('click', openAdminPinModal);
+
+      el.studentForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = el.inputName.value.trim();
+        if (!name) return;
+
+        const now = Date.now();
+        state = {
+          active: true,
+          submitted: false,
+          student: {
+            name,
+            className: el.inputClass.value.trim(),
+            studentId: el.inputId.value.trim()
+          },
+          startTime: now,
+          endTime: now + EXAM_DURATION_MS,
+          currentIndex: 0,
+          answers: {},
+          flags: {},
+          strikes: 0,
+          lastStrikeAt: 0,
+          result: null
+        };
+        saveSession();
+        launchExamView();
+      });
+
+      el.btnResumeExam.addEventListener('click', () => {
+        const saved = loadSession();
+        if (saved && saved.active && !saved.submitted) {
+          state = saved;
+          launchExamView();
+        }
+      });
+
+      el.btnDiscardSession.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_SESSION);
+        el.resumeBanner.classList.add('hidden');
+        showToast('Sesi sebelumnya dihapus.', 'info');
+      });
+
+      function launchExamView() {
+        el.examStudentName.textContent = state.student.name;
+        el.examStudentMeta.textContent = [state.student.className, state.student.studentId].filter(Boolean).join(' • ') || 'JFT-Basic A2.2';
+        el.strikeCountText.textContent = `${state.strikes}/3`;
+        showView('exam');
+        renderQuestion();
+        startTimer();
+      }
+
+      el.btnPrev.addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveSession();
+          renderQuestion();
+        }
+      });
+
+      el.btnNext.addEventListener('click', () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          saveSession();
+          renderQuestion();
+        } else {
+          confirmSubmitModal();
+        }
+      });
+
+      el.btnFlag.addEventListener('click', () => {
+        const qId = QUESTIONS[state.currentIndex].id;
+        if (state.flags[qId]) delete state.flags[qId];
+        else state.flags[qId] = true;
+        saveSession();
+        renderQuestion();
+      });
+
+      el.sectionTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const sec = Number(tab.dataset.sectionTab);
+          const firstIdx = QUESTIONS.findIndex(q => q.section === sec);
+          if (firstIdx !== -1) {
+            state.currentIndex = firstIdx;
+            saveSession();
+            renderQuestion();
+          }
+        });
+      });
+
+      el.btnFinishTop.addEventListener('click', confirmSubmitModal);
+      el.btnFinishSide.addEventListener('click', confirmSubmitModal);
+      el.btnPrintCert.addEventListener('click', () => window.print());
+      el.btnDownloadCsv.addEventListener('click', downloadCSV);
+
+      el.btnRestartHome.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_SESSION);
+        el.resumeBanner.classList.add('hidden');
+        el.studentForm.reset();
+        showView('start');
+      });
+
+      el.reviewFilters.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        const filter = btn.dataset.filter;
+        el.reviewFilters.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = b === btn
+            ? 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#0f294a] text-white'
+            : 'filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderReviewList(filter);
+      });
+
+      // Init: load IndexedDB cache, start background Nano Banana preload, & check session
+      window.addEventListener('DOMContentLoaded', async () => {
+        const storedImgs = await idbLoadAllImages();
+        Object.keys(storedImgs).forEach(k => {
+          if (!imageCache[k]) imageCache[k] = storedImgs[k];
+        });
+
+        // Mulai generate gambar Nano Banana di latar belakang jika belum ada di cache / EMBEDDED_IMAGES
+        preloadAllNanoBananaImages();
+
+        const saved = loadSession();
+        if (saved && saved.active && !saved.submitted && saved.endTime > Date.now()) {
+          const answered = Object.keys(saved.answers || {}).length;
+          el.resumeInfo.textContent = `${saved.student.name} • ${answered}/50 soal terjawab • Sisa waktu ${formatTime(saved.endTime - Date.now())}`;
+          el.resumeBanner.classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
